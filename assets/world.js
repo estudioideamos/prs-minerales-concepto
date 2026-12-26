@@ -208,7 +208,7 @@
     nextStation = Math.min(3, Math.floor(camera.position + .13) + 1);
     progress.value = camera.position;
     distance.textContent = '0' + Math.floor(camera.position + .13) + ' / 03';
-    advance.firstChild.textContent = atEnd ? 'Volver al acceso ' : 'Caminar a la siguiente parada ';
+    advance.firstChild.textContent = atEnd ? 'Volver al acceso ' : 'Siguiente parada ';
     if (atEnd && document.activeElement === marker) stopButtons[2].focus();
     marker.hidden = atEnd || !render;
     if (!marker.hidden) {
