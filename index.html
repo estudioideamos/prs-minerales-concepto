@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="PRS Minerales comercializa y distribuye cargas minerales, pigmentos y aditivos nacionales e importados para la industria.">
 <title>PRS Minerales — Expedición mineral</title>
-<link rel="stylesheet" href="assets/site.css?v=oferta-mineral">
+<link rel="stylesheet" href="assets/site.css?v=contacto-mineral">
 <script src="assets/site.js" defer></script>
 <script src="assets/world.js?v=cian" defer></script>
 </head>
@@ -46,25 +46,40 @@
     <div><p class="coordinate"><span></span> CATÁLOGO TÉCNICO</p><h2 id="materiales">Lista de <em>materiales.</em></h2></div>
     <a class="primary" href="lista-de-materiales/">Explorar 35 materiales <span aria-hidden="true">↗</span></a>
   </section>
-  <section class="contact section" id="contacto">
-    <div>
+  <section class="contact section" id="contacto" aria-labelledby="contact-title">
+    <div class="contact-details">
       <p class="coordinate"><span></span> CONTACTO</p>
-      <h2>Hablemos.</h2>
-      <p class="contact-intro">Contanos qué material necesitás. Te asesoramos para encontrar la opción adecuada para tu industria.</p>
+      <h2 id="contact-title">Hablemos de tu<br> <em>próximo material.</em></h2>
+      <p class="contact-intro">Contanos qué necesitás y te ayudamos a elegir el material adecuado para tu industria.</p>
+      <a class="contact-chat" href="https://wa.me/5491169913339"><img src="assets/whatsapp.svg" alt="" width="19" height="19"> Consultar por WhatsApp <span aria-hidden="true">↗</span></a>
       <address>
-        <a href="tel:+5491169913339">+54 9 11 6991 3339</a>
-        <a href="mailto:info@prsminerales.com.ar">info@prsminerales.com.ar</a>
-        <a href="mailto:prsminerales@gmail.com">prsminerales@gmail.com</a>
-        <p>Atención: lunes a viernes de 9 a 17 h.<br>Depósito: lunes a viernes de 7 a 12 h y de 13 a 15:30 h.</p>
+        <div class="contact-channel">
+          <span>Llamanos</span>
+          <a href="tel:+5491169913339">+54 9 11 6991 3339</a>
+        </div>
+        <div class="contact-channel">
+          <span>Escribinos</span>
+          <a href="mailto:info@prsminerales.com.ar">info@prsminerales.com.ar</a>
+          <a href="mailto:prsminerales@gmail.com">prsminerales@gmail.com</a>
+        </div>
       </address>
+      <dl class="contact-hours">
+        <div><dt>Atención</dt><dd>Lunes a viernes, de 9 a 17 h</dd></div>
+        <div><dt>Depósito</dt><dd>Lunes a viernes, de 7 a 12 h<br>y de 13 a 15:30 h</dd></div>
+      </dl>
     </div>
-    <form id="contact-form">
-      <label>Nombre<input name="nombre" required autocomplete="name"></label>
-      <label>Email<input name="email" type="email" required autocomplete="email"></label>
-      <label>Teléfono<input name="telefono" type="tel" autocomplete="tel"></label>
-      <label>Mensaje<textarea name="mensaje" rows="4" required></textarea></label>
-      <button class="primary" type="submit">Preparar email <span aria-hidden="true">↗</span></button>
-      <p class="form-note">Abre tu aplicación de correo con la consulta lista para enviar.</p>
+    <form id="contact-form" class="contact-form" aria-labelledby="contact-form-title">
+      <h3 id="contact-form-title">Prepará tu consulta</h3>
+      <div class="contact-fields">
+        <label>Nombre<input name="nombre" required autocomplete="name" placeholder="Tu nombre"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email" placeholder="tu@email.com"></label>
+        <label class="contact-wide"><span>Teléfono <small>Opcional</small></span><input name="telefono" type="tel" autocomplete="tel" placeholder="Código de área y número"></label>
+        <label class="contact-wide">Mensaje<textarea name="mensaje" rows="4" required placeholder="¿Qué material o especificación necesitás?"></textarea></label>
+      </div>
+      <div class="contact-submit">
+        <button class="primary" type="submit">Preparar email <span aria-hidden="true">↗</span></button>
+        <p class="form-note">Se abre tu aplicación de correo con la consulta lista para enviar.</p>
+      </div>
     </form>
   </section>
 </main>
