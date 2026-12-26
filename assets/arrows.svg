@@ -14,4 +14,16 @@
   <symbol id="arrow-down" viewBox="0 0 24 24">
     <path d="M12 4v15m-6-6 6 6 6-6"/>
   </symbol>
+  <symbol id="chevron-right" viewBox="0 0 24 24">
+    <path d="m8.5 5 7 7-7 7"/>
+  </symbol>
+  <symbol id="chevron-left" viewBox="0 0 24 24">
+    <path d="m15.5 5-7 7 7 7"/>
+  </symbol>
+  <symbol id="chevron-up" viewBox="0 0 24 24">
+    <path d="m5 15.5 7-7 7 7"/>
+  </symbol>
+  <symbol id="chevron-down" viewBox="0 0 24 24">
+    <path d="m5 8.5 7 7 7-7"/>
+  </symbol>
 </svg>
