@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="PRS Minerales comercializa y distribuye cargas minerales, pigmentos y aditivos nacionales e importados para la industria.">
 <title>PRS Minerales — Expedición mineral</title>
+<link rel="icon" href="assets/prs-isotipo.png" type="image/png">
 <link rel="stylesheet" href="assets/intl-tel-input/css/intlTelInput.min.css">
-<link rel="stylesheet" href="assets/site.css?v=contacto-internacional">
+<link rel="stylesheet" href="assets/site.css?v=recorrido-controles">
 <script src="assets/intl-tel-input/js/intlTelInputWithUtils.min.js" defer></script>
 <script type="module" src="assets/site.js?v=contacto-internacional"></script>
-<script src="assets/world.js?v=cian" defer></script>
+<script src="assets/world.js?v=recorrido-controles" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -99,9 +100,16 @@
   <div class="world-vignette" aria-hidden="true"></div>
   <div class="world-top">
     <div class="world-heading"><img src="assets/prs-original.png" alt="PRS Minerales" width="1422" height="200"><h2 id="world-title">Exploración</h2><div class="world-route"><progress id="world-progress" max="3" value="0" aria-label="Avance en el recorrido"></progress><span id="world-distance" aria-hidden="true">00 / 03</span></div></div>
-    <button type="button" class="world-button" id="exit">Salir <span aria-hidden="true">×</span></button>
+    <div class="world-tools">
+      <button type="button" class="world-button" id="exit">Salir <span aria-hidden="true">×</span></button>
+      <div class="world-zoom" id="world-zoom" role="group" aria-label="Zoom de la cámara">
+        <button type="button" class="world-button" id="zoom-out" aria-label="Alejar"><svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button type="button" class="world-button" id="zoom-reset" aria-label="Restablecer vista">100%</button>
+        <button type="button" class="world-button" id="zoom-in" aria-label="Acercar"><svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg></button>
+      </div>
+    </div>
   </div>
-  <div id="station-marker" class="station-marker" aria-hidden="true"><span>◇</span><b></b></div>
+  <button type="button" id="station-marker" class="station-marker" hidden><span><svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/arrows.svg#arrow-up"></use></svg></span><b></b></button>
   <div id="reticle" class="reticle" aria-hidden="true">+</div>
   <div class="station-panel" id="station-panel" hidden>
     <p id="station-count" class="coordinate"></p>

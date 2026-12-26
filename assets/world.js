@@ -16,15 +16,23 @@
   const marker = document.querySelector('#station-marker');
   const markerLabel = marker.querySelector('b');
   const advance = document.querySelector('#advance');
+  const zoomControls = document.querySelector('#world-zoom');
+  const zoomIn = document.querySelector('#zoom-in');
+  const zoomOut = document.querySelector('#zoom-out');
+  const zoomReset = document.querySelector('#zoom-reset');
   const stopButtons = [...document.querySelectorAll('[data-stop]')];
   const progress = document.querySelector('#world-progress');
   const distance = document.querySelector('#world-distance');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const coarsePointer = matchMedia('(pointer: coarse)');
-  const camera = {position: 0, yaw: 0, pitch: 0, side: 0, phase: 0, bob: 0};
+  const camera = {position: 0, yaw: 0, pitch: 0, side: 0, phase: 0, bob: 0, zoom: 1};
+  const zoomLimits = {min: 1, max: 2.8};
   const keys = new Set();
+  const pointers = new Map();
   const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
-  let render, images, frame, travel, pointer, held, lastTime, activeStation, fallbackIndex;
+  let render, images, frame, travel, held, lastTime, activeStation, fallbackIndex;
+  let nextStation = 1;
+  let lastTravelWheel = -Infinity;
 
   function loadImages() {
     if (images) return images;
@@ -56,22 +64,27 @@
       uniform vec2 uAspect;
       uniform vec4 uCamera;
       uniform vec4 uTravel;
+      uniform float uZoom;
 
       vec2 project(vec2 screen, float aspect, float dolly) {
         float viewport = uTravel.w;
         vec2 aperture = vec2(min(1.0, viewport / aspect), min(1.0, aspect / viewport));
-        vec2 plane = screen * aperture * .78;
-        vec3 ray = vec3(plane.x * aspect, plane.y, 1.4);
-        float yaw = uCamera.x, pitch = uCamera.y;
-        ray.xz = mat2(cos(yaw), -sin(yaw), sin(yaw), cos(yaw)) * ray.xz;
-        ray.yz = mat2(cos(pitch), -sin(pitch), sin(pitch), cos(pitch)) * ray.yz;
-        vec2 perspective = ray.xy * 1.4 / max(.58, ray.z) / vec2(aspect, 1.0);
-        float wall = smoothstep(.12, .78, abs(perspective.x));
-        float floorDepth = smoothstep(.1, .75, -perspective.y);
+        vec2 offset = uCamera.zw;
+        vec2 center = tan(uCamera.xy) * vec2(1.4 / aspect, 1.4) + offset * .4;
+        vec2 extent = aperture * .80 / uZoom;
+        vec2 skew = uCamera.xy * .24;
+        // Fit the field of view inside the plate, including the strongest
+        // possible parallax. Sampling outside would stretch the edge pixels.
+        vec2 room = vec2(.985) - abs(center) - abs(offset) * .6;
+        float safety = (1.0 + min(dolly, 0.0) * .94) * (1.0 - dot(extent, abs(skew)));
+        vec2 fit = room * safety / extent;
+        vec2 plane = screen * extent * min(1.0, min(fit.x, fit.y));
+        float wall = smoothstep(.12, .78, abs(center.x + plane.x));
+        float floorDepth = smoothstep(.1, .75, -center.y - plane.y);
         float relief = .34 + max(wall, floorDepth) * .60;
-        vec2 offset = vec2(uCamera.z, uCamera.w) * relief;
-        vec2 shift = (perspective + offset) / (1.0 + dolly * relief);
-        return clamp(.5 + shift * vec2(.5, -.5), .003, .997);
+        float perspective = (1.0 - dot(plane, skew)) * (1.0 + dolly * relief);
+        vec2 shift = center + plane / perspective + offset * (relief - .4);
+        return .5 + shift * vec2(.5, -.5);
       }
 
       void main() {
@@ -109,6 +122,7 @@
     const aspect = gl.getUniformLocation(program, 'uAspect');
     const pose = gl.getUniformLocation(program, 'uCamera');
     const motion = gl.getUniformLocation(program, 'uTravel');
+    const zoom = gl.getUniformLocation(program, 'uZoom');
     gl.uniform1i(gl.getUniformLocation(program, 'uFrom'), 0);
     gl.uniform1i(gl.getUniformLocation(program, 'uTo'), 1);
 
@@ -151,6 +165,7 @@
       gl.uniform2f(aspect, first.aspect, target.aspect);
       gl.uniform4f(pose, camera.yaw, camera.pitch, camera.side, reduced ? 0 : camera.bob);
       gl.uniform4f(motion, reduced ? 0 : mix * .57, reduced ? 0 : (mix - 1) * .23, mix, width / height);
+      gl.uniform1f(zoom, camera.zoom);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       return true;
     };
@@ -189,15 +204,19 @@
         document.querySelector('#station-link').href = station.href;
       }
     }
-    const next = Math.min(3, Math.floor(camera.position + .13) + 1);
+    const atEnd = camera.position > 2.87;
+    nextStation = Math.min(3, Math.floor(camera.position + .13) + 1);
     progress.value = camera.position;
     distance.textContent = '0' + Math.floor(camera.position + .13) + ' / 03';
-    advance.firstChild.textContent = camera.position > 2.87 ? 'Volver al acceso ' : 'Caminar a la siguiente parada ';
-    marker.hidden = activeStation >= 0 || !render;
+    advance.firstChild.textContent = atEnd ? 'Volver al acceso ' : 'Caminar a la siguiente parada ';
+    if (atEnd && document.activeElement === marker) stopButtons[2].focus();
+    marker.hidden = atEnd || !render;
     if (!marker.hidden) {
-      marker.style.left = (50 - camera.yaw * 48 - camera.side * 14) + '%';
-      marker.style.top = (46 + camera.pitch * 72) + '%';
-      markerLabel.textContent = stations[next - 1].short;
+      marker.style.left = clamp(50 - (camera.yaw * 45 + camera.side * 14) * camera.zoom, 24, 76) + '%';
+      const markerHeight = coarsePointer.matches && here >= 0 ? 37 : 60;
+      marker.style.top = clamp(markerHeight + camera.pitch * 65 * camera.zoom, 25, 72) + '%';
+      const label = 'Ir a ' + stations[nextStation - 1].short;
+      if (markerLabel.textContent !== label) markerLabel.textContent = label;
     }
   }
 
@@ -221,7 +240,7 @@
       if (elapsed === 1) travel = null;
     } else {
       camera.position = clamp(camera.position + forward * dt * .58, 0, 3);
-      camera.yaw = clamp(camera.yaw + turn * dt * .43, -.29, .29);
+      camera.yaw = clamp(camera.yaw + turn * dt * .43, -.38, .38);
       camera.side = clamp(camera.side + strafe * dt * .16, -.13, .13);
     }
     if (travel || forward) camera.phase += dt * 9;
@@ -247,12 +266,44 @@
     };
   }
 
+  function moveOneStop(direction, wrap = false) {
+    const current = travel?.to ?? camera.position;
+    if (current > 2.87 && direction > 0 && wrap) {
+      goTo(0);
+      return;
+    }
+    const next = direction > 0 ? Math.floor(current + .13) + 1 : Math.ceil(current - .13) - 1;
+    const target = clamp(next, 0, stations.length);
+    if (target !== current) goTo(target);
+  }
+
+  function updateZoomControls() {
+    zoomReset.textContent = Math.round(camera.zoom * 100) + '%';
+    zoomOut.setAttribute('aria-disabled', String(camera.zoom <= zoomLimits.min));
+    zoomIn.setAttribute('aria-disabled', String(camera.zoom >= zoomLimits.max));
+  }
+
+  function changeZoom(scale, focus) {
+    const previous = camera.zoom;
+    camera.zoom = clamp(previous * scale, zoomLimits.min, zoomLimits.max);
+    if (focus && camera.zoom !== previous) {
+      const bounds = canvas.getBoundingClientRect();
+      const x = (focus.x - bounds.left) / bounds.width - .5;
+      const y = .5 - (focus.y - bounds.top) / bounds.height;
+      const change = 1 / previous - 1 / camera.zoom;
+      camera.yaw = clamp(camera.yaw + x * change * .72, -.38, .38);
+      camera.pitch = clamp(camera.pitch + y * change * .65, -.21, .21);
+    }
+    updateZoomControls();
+  }
+
   enter.addEventListener('pointerenter', loadImages, {once: true});
   enter.addEventListener('focus', loadImages, {once: true});
   enter.addEventListener('click', () => {
     loadImages();
-    Object.assign(camera, {position: 0, yaw: 0, pitch: 0, side: 0, phase: 0, bob: 0});
+    Object.assign(camera, {position: 0, yaw: 0, pitch: 0, side: 0, phase: 0, bob: 0, zoom: 1});
     activeStation = undefined;
+    lastTravelWheel = -Infinity;
     dialog.showModal();
     if (!render) {
       try {
@@ -262,10 +313,12 @@
         console.warn('Se abrió el recorrido alternativo sin WebGL.', error);
       }
     }
+    zoomControls.hidden = !render;
+    updateZoomControls();
     hint.textContent = render
       ? coarsePointer.matches
-        ? 'Arrastrá para mirar · Usá las flechas para avanzar o retroceder'
-        : 'W / S para caminar · A / D para desplazarte · Arrastrá para mirar'
+        ? 'Arrastrá para mirar · Pellizcá para hacer zoom · Tocá una parada para avanzar'
+        : 'Arrastrá para mirar · Rueda para zoom · Mayús + rueda para avanzar o retroceder'
       : 'Elegí una parada para explorar las escenas del recorrido.';
     exit.focus();
     lastTime = performance.now();
@@ -278,14 +331,37 @@
     keys.clear();
     travel = null;
     held = null;
-    pointer = null;
+    pointers.clear();
   });
-  advance.addEventListener('click', () => {
-    const current = travel?.to ?? camera.position;
-    goTo(current > 2.87 ? 0 : Math.min(3, Math.floor(current + .13) + 1));
+  advance.addEventListener('click', () => moveOneStop(1, true));
+  marker.addEventListener('click', () => goTo(nextStation));
+  canvas.addEventListener('dblclick', () => moveOneStop(1));
+  zoomIn.addEventListener('click', () => changeZoom(1.25));
+  zoomOut.addEventListener('click', () => changeZoom(1 / 1.25));
+  zoomReset.addEventListener('click', () => {
+    travel = null;
+    Object.assign(camera, {zoom: 1, yaw: 0, pitch: 0, side: 0});
+    updateZoomControls();
   });
   stopButtons.forEach((button, index) => button.addEventListener('click', () => goTo(index + 1)));
   document.querySelector('#station-link').addEventListener('click', () => dialog.close());
+
+  dialog.addEventListener('wheel', (event) => {
+    if (!render) return;
+    const raw = event.deltaY || event.deltaX;
+    if (!raw) return;
+    event.preventDefault();
+    const units = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? canvas.clientHeight : 1;
+    const delta = clamp(raw * units, -160, 160);
+    if (event.shiftKey) {
+      const now = performance.now();
+      if (now - lastTravelWheel > 240) moveOneStop(Math.sign(delta));
+      lastTravelWheel = now;
+      return;
+    }
+    const focus = event.target === canvas ? {x: event.clientX, y: event.clientY} : undefined;
+    changeZoom(Math.exp(-delta * .0019), focus);
+  }, {passive: false});
 
   window.addEventListener('keydown', (event) => {
     if (!dialog.open || !render || event.ctrlKey || event.altKey || event.metaKey) return;
@@ -299,18 +375,27 @@
   window.addEventListener('blur', () => { keys.clear(); held = null; });
 
   canvas.addEventListener('pointerdown', (event) => {
-    pointer = {id: event.pointerId, x: event.clientX, y: event.clientY};
+    if (event.button !== 0) return;
+    pointers.set(event.pointerId, {x: event.clientX, y: event.clientY});
     canvas.setPointerCapture(event.pointerId);
   });
   canvas.addEventListener('pointermove', (event) => {
-    if (pointer?.id !== event.pointerId) return;
+    const pointer = pointers.get(event.pointerId);
+    if (!pointer) return;
+    const moved = {x: event.clientX, y: event.clientY};
+    const other = [...pointers.values()].find((candidate) => candidate !== pointer);
+    pointers.set(event.pointerId, moved);
     travel = null;
-    camera.yaw = clamp(camera.yaw + (pointer.x - event.clientX) * .0023, -.29, .29);
-    camera.pitch = clamp(camera.pitch + (pointer.y - event.clientY) * .0015, -.16, .16);
-    pointer.x = event.clientX;
-    pointer.y = event.clientY;
+    if (other) {
+      const previousSpan = Math.hypot(pointer.x - other.x, pointer.y - other.y);
+      const span = Math.hypot(moved.x - other.x, moved.y - other.y);
+      if (previousSpan > 0) changeZoom(span / previousSpan, {x: (moved.x + other.x) / 2, y: (moved.y + other.y) / 2});
+      return;
+    }
+    camera.yaw = clamp(camera.yaw + (pointer.x - moved.x) * .0023 / Math.sqrt(camera.zoom), -.38, .38);
+    camera.pitch = clamp(camera.pitch + (pointer.y - moved.y) * .0015 / Math.sqrt(camera.zoom), -.21, .21);
   });
-  canvas.addEventListener('lostpointercapture', () => { pointer = null; });
+  canvas.addEventListener('lostpointercapture', (event) => pointers.delete(event.pointerId));
   document.querySelectorAll('[data-move]').forEach((button) => {
     button.addEventListener('pointerdown', (event) => {
       held = button.dataset.move;

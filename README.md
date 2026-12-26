@@ -8,7 +8,7 @@ Sitio estático en HTML, CSS y JavaScript. Servir la raíz del repositorio o abr
 
 Usá los íconos de [arrows.svg](assets/arrows.svg) para todas las flechas de la interfaz.
 
-- En escritorio, W y S permiten avanzar y retroceder, A y D desplazan la vista lateralmente y arrastrar orienta la cámara. En móvil, usar los controles táctiles.
+- En escritorio, arrastrá para mirar y usá la rueda para acercar o alejar. Mayús + rueda desplaza la cámara a la parada siguiente o anterior. Podés hacer clic en una parada en la escena, usar W y S para caminar o A y D para desplazarte lateralmente. En móvil, arrastrá, pellizcá para hacer zoom o usá los controles táctiles.
 - Los botones de parada desplazan la cámara por el trayecto. El recorrido proyecta imágenes fotorrealistas en WebGL y aplica perspectiva, paralaje y movimiento de cámara. Con movimiento reducido, el cambio de parada es inmediato. Hay una vista por escenas para navegadores sin WebGL.
 - El catálogo incluye 35 fichas del [sitio original](https://prsminerales.com.ar/lista-de-materiales/), con búsqueda, filtros y consulta por WhatsApp.
 - El formulario prepara un correo en la aplicación del visitante. El selector telefónico usa [International Telephone Input 29.5.0](https://github.com/jackocnr/intl-tel-input/tree/v29.5.0), alojado con el sitio, con Argentina (+54) como país inicial.
