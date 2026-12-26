@@ -193,16 +193,22 @@ footer{align-items:center;flex-wrap:wrap;gap:24px}.footer-credit{display:inline-
   height:100%;
   object-fit:cover;
   object-position:52% center;
-  mask-image:linear-gradient(90deg,transparent,#000 17%);
+  opacity:.76;
+  filter:saturate(.82) contrast(.94);
+  --photo-edge:linear-gradient(90deg,transparent,#0009 23%,#000 44%);
+  mask-image:var(--photo-edge),linear-gradient(180deg,#0009,#000 21%,#000 76%,#0009);
+  mask-composite:intersect;
 }
 .catalog-hero{
   --scene-image:url(formulacion-industrial.jpg);
-  background-image:linear-gradient(90deg,#061121fa,#0c182ad9 34%,#0b182632 72%,#05101d25),var(--scene-image);
-  background-position:center,center 60%;
+  --catalog-shade:linear-gradient(90deg,#061121fa,#0c182ae0 34%,#0b182654 72%,#05101d44);
+  background-image:var(--catalog-shade),linear-gradient(#9db6cd,#9db6cd),var(--scene-image);
+  background-blend-mode:normal,multiply,normal;
+  background-position:center,center,center 60%;
 }
 @media(max-width:1010px) and (min-width:761px){
   .material-story-copy{max-width:52%}
-  .material-story-photo{width:57%;mask-image:linear-gradient(90deg,transparent,#000 27%)}
+  .material-story-photo{--photo-edge:linear-gradient(90deg,transparent,#000 50%)}
 }
 @media(max-width:760px){
   .material-story{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-bottom:0}
@@ -216,7 +222,7 @@ footer{align-items:center;flex-wrap:wrap;gap:24px}.footer-credit{display:inline-
     height:clamp(230px,57vw,375px);
     max-width:none;
     margin:-4px calc(-1 * clamp(23px,8vw,130px)) 0;
-    mask-image:linear-gradient(180deg,transparent,#000 25%);
+    mask-image:linear-gradient(180deg,transparent,#000 30%,#000 77%,#0009);
   }
-  .catalog-hero{background-image:linear-gradient(90deg,#061121fa,#0c182ab8 63%,#0b18266d),var(--scene-image);background-position:center,56% center}
+  .catalog-hero{--catalog-shade:linear-gradient(90deg,#061121fa,#0c182ab8 63%,#0b18266d);background-position:center,center,56% center}
 }
