@@ -1,24 +1,28 @@
 # PRS Minerales · Expedición mineral
 
-Concepto navegable de rediseño para [PRS Minerales](https://prsminerales.com.ar/). La portada introduce una caverna con tres paradas que conectan la empresa, el catálogo técnico y las vías de contacto.
+Concepto navegable de rediseño para [PRS Minerales](https://prsminerales.com.ar/). La portada y las tres paradas recorren una caverna en primera persona. El sitio usa el logotipo original de PRS y toma sus azules y cian como acentos.
 
 ## Abrir el proyecto
 
 Sitio estático en HTML, CSS y JavaScript. Servir la raíz del repositorio o abrir en [GitHub Pages](https://estudioideamos.github.io/prs-minerales-concepto/).
 
-- Ingresar con **Iniciar recorrido**. En escritorio, WASD permite caminar y arrastrar gira la cámara. En móvil, usar los controles táctiles y arrastrar la escena.
-- Los botones de parada desplazan la cámara a cada punto. Con movimiento reducido, el traslado es inmediato. El menú de paradas sigue disponible si WebGL no está disponible.
+- En escritorio, W y S permiten avanzar y retroceder, A y D desplazan la vista lateralmente y arrastrar orienta la cámara. En móvil, usar los controles táctiles.
+- Los botones de parada desplazan la cámara por el trayecto. El recorrido proyecta imágenes fotorrealistas en WebGL y aplica perspectiva, paralaje y movimiento de cámara. Con movimiento reducido, el cambio de parada es inmediato. Hay una vista por escenas para navegadores sin WebGL.
 - El catálogo incluye 35 fichas del [sitio original](https://prsminerales.com.ar/lista-de-materiales/), con búsqueda, filtros y consulta por WhatsApp.
-- El formulario prepara un correo en la aplicación del visitante. El concepto funciona en Pages sin un servicio de envío propio.
+- El formulario prepara un correo en la aplicación del visitante.
 
 ## Dirección visual
 
-La portada usa [caverna.jpg](assets/caverna.jpg), generada con ImageGen en modo integrado. Prompt utilizado:
+Las imágenes del recorrido se generaron con ImageGen integrado. Los paneles y las capas de fondo toman como referencia los patrones [Expandable Screen](https://www.cult-ui.com/docs/components/expandable-screen.md) y [Background Media](https://www.cult-ui.com/docs/components/bg-media.md) de Cult UI.
 
-> Use case: stylized-concept. Asset: 16:9 full-bleed homepage hero background for an industrial minerals supplier's first-person immersive web tour. No text of any kind, no marks, no interface, no people. Photoreal editorial view from eye height inside a monumental dark slate underground mineral cavern, a walkable gently rising ground path leads to a narrow green daylight fissure on the center right. Huge long angular smoky quartz and muted green translucent crystal formations on the right foreground, finely detailed facets with bright narrow emerald edge lighting. Dark charcoal layered rock and open shadow on the left for large white readable website text. High detail industrial geological documentary, convincing large scale, deep shadows, silver graphite haze, restrained acid-green highlights, realistic ground with rock strata, wide-angle cinematic composition.
+[Portada cian](assets/caverna-cian.jpg), a partir de la portada anterior. Prompt utilizado:
 
-El recorrido usa una malla procedural WebGL. Los paneles y las capas de fondo toman como referencia los patrones [Expandable Screen](https://www.cult-ui.com/docs/components/expandable-screen.md) y [Background Media](https://www.cult-ui.com/docs/components/bg-media.md) de Cult UI.
+> Use case: lighting-weather. Edit this exact existing image. Keep its composition, frame proportions, point of view, walkable center-right trail, geological textures, every crystal shape and scale, dark wide open left area, shadow exposure and the high-detail photorealistic style. Change only the color grading of the scene: replace green mineral accents and green reflections on the crystals with natural icy blue and vivid restrained cyan, shift the opening and volumetric light to a neutral silver-blue. Use graphite, slate and midnight blue in shadows. Preserve silvery quartz, realistic refraction and naturally cool geological lighting. No text, no watermark, no brand or graphic elements.
 
-La textura [pizarra.jpg](assets/pizarra.jpg) también se generó con ImageGen integrado. La escena la proyecta sobre el suelo, las paredes y las facetas. Prompt utilizado:
+Las tres escenas usan este prompt con la descripción específica de cada parada:
 
-> Use case: stylized-concept. Asset type: one square, edge-to-edge photoreal seamless stone albedo material for a realtime 3D geology cave. Orthographic macro scan of dark neutral gray, slightly cool, fractured layered slate and basalt, with realistic small pale mineral seams, rough granular pores, long wavy microfractures and many fine irregular angular chipped slate plates at small scale. It is one uniform continuous rock surface seen straight from above with absolutely flat overcast light, ambient occlusion only and no cast shadows, no directional specular, no environment, no objects or open voids, no crystals, no text. Balanced mid-gray and dark grays with contrast of subtle strata, high frequency realistic tiny detail. Material repeats seamlessly across horizontal and vertical borders. This will be sampled on giant rocks in a 3D photoreal cavern.
+> Use case: stylized-concept. Produce one ultra-wide landscape 2.5:1 photoreal natural cave environment plate for first-person immersive website. From standing eye height, [scene]. The trail vanishing point is centered horizontally and close to the vertical center. Let the ground occupy the lower third. Extra horizontal field of view for looking around, with rich spatial detail toward both edges. Geological cinematic photography, hyperreal scanned textures, real-looking stone fissures, layered slate, granular ground, naturally imperfect mineral microfacets, convincing geological scale, physically based materials, caustics, ambient occlusion, blue-silver volumetric air and deep blacks. Dark dominant graphite with blue and cyan highlights, believable optical imperfections and high contrast. No interface, no signs, no text, no humans, no props, no collage.
+
+- [Empresa](assets/recorrido-empresa.jpg). Near the threshold of a huge slate cave with first glass-clear and cyan quartz clusters, rocky passage straight ahead with cool air and soft daylight from an overhead cleft.
+- [Materiales](assets/recorrido-materiales.jpg). Inside the largest chamber of the same slate cave, gigantic naturally transparent quartz pillars, smoky gray and icy azure crystals on both sides, walkable dark slate trail through the center, blue shafts of daylight and complex refraction through crystal facets.
+- [Contacto](assets/recorrido-contacto.jpg). Farther inside the same slate cave, where the rocky passage leads toward a luminous vertical seam of soft cool daylight, smoky quartz with subtle blue reflections and clear crystals, darkness receding behind.
