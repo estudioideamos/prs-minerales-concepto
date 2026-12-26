@@ -461,3 +461,45 @@ footer{align-items:center;flex-wrap:wrap;gap:24px}.footer-credit{display:inline-
   .primary:hover .arrow-icon,.secondary:hover .arrow-icon,.contact-chat:hover .arrow-icon,
   .primary:active,.secondary:active,.contact-chat:active,.world-button:active{transform:none}
 }
+
+.card-footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px 12px;
+  margin-top:auto;
+  padding-top:12px;
+  border-top:1px solid #8cbde128;
+}
+.card-footer a{margin-top:0;flex:none}
+.card-origin{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-inline-start:auto;
+  color:#e9f6ff;
+}
+.card-origin img{
+  width:28px;
+  height:28px;
+  padding:5px;
+  flex:none;
+  border:1px solid #6caeec43;
+  border-radius:7px;
+  background:#14304a9c;
+}
+.card-origin div{display:grid;gap:2px}
+.card-origin span{
+  color:#a9bfd3;
+  font:500 9px/1.1 var(--mono);
+  text-transform:uppercase;
+  letter-spacing:.1em;
+}
+.card-origin strong{font:600 12px/1.15 var(--body)}
+@media(max-width:360px){
+  .card-footer{column-gap:8px}
+  .card-origin{gap:5px}
+  .card-origin img{width:23px;height:23px;padding:4px}
+  .card-origin strong{font-size:11px}
+}

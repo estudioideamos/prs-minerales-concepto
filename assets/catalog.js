@@ -6,7 +6,7 @@ const normalize = (value) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '
 const materials = [...document.querySelectorAll('#cards .card')].map((card) => ({
   card,
   category: card.dataset.category,
-  keywords: normalize(card.textContent),
+  keywords: normalize(card.textContent + ' ' + (card.dataset.originAlias || '')),
 }));
 
 function filterCatalog() {
