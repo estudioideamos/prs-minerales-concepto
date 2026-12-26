@@ -171,3 +171,52 @@ footer{align-items:center;flex-wrap:wrap;gap:24px}.footer-credit{display:inline-
 .world-button .arrow-icon{width:15px;height:15px}
 .touch-controls .arrow-icon{width:19px;height:19px;vertical-align:middle}
 .card a .arrow-icon{margin-left:3px}
+
+.material-story{
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  align-items:center;
+  overflow:hidden;
+  min-height:clamp(390px,38vw,565px);
+  border-block:1px solid var(--line);
+  background:#0a1321;
+}
+.material-story-copy{z-index:1;max-width:500px}
+.material-story-copy h2{font-size:clamp(51px,6.3vw,92px);max-width:490px}
+.material-story-copy p{max-width:420px;color:#d2e1ee;font-size:16px;line-height:1.62;margin-bottom:26px}
+.material-story-photo{
+  position:absolute;
+  z-index:-1;
+  inset:0 0 0 auto;
+  width:57%;
+  height:100%;
+  object-fit:cover;
+  object-position:52% center;
+  mask-image:linear-gradient(90deg,transparent,#000 17%);
+}
+.catalog-hero{
+  --scene-image:url(formulacion-industrial.jpg);
+  background-image:linear-gradient(90deg,#061121fa,#0c182ad9 34%,#0b182632 72%,#05101d25),var(--scene-image);
+  background-position:center,center 60%;
+}
+@media(max-width:1010px) and (min-width:761px){
+  .material-story-copy{max-width:52%}
+  .material-story-photo{width:57%;mask-image:linear-gradient(90deg,transparent,#000 27%)}
+}
+@media(max-width:760px){
+  .material-story{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-bottom:0}
+  .material-story-copy{max-width:520px}
+  .material-story-copy h2{max-width:390px}
+  .material-story-photo{
+    position:relative;
+    z-index:0;
+    inset:auto;
+    width:calc(100% + 2 * clamp(23px,8vw,130px));
+    height:clamp(230px,57vw,375px);
+    max-width:none;
+    margin:-4px calc(-1 * clamp(23px,8vw,130px)) 0;
+    mask-image:linear-gradient(180deg,transparent,#000 25%);
+  }
+  .catalog-hero{background-image:linear-gradient(90deg,#061121fa,#0c182ab8 63%,#0b18266d),var(--scene-image);background-position:center,56% center}
+}
