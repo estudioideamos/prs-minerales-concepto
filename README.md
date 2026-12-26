@@ -6,6 +6,8 @@ Concepto navegable de rediseño para [PRS Minerales](https://prsminerales.com.ar
 
 Sitio estático en HTML, CSS y JavaScript. Servir la raíz del repositorio o abrir en [GitHub Pages](https://estudioideamos.github.io/prs-minerales-concepto/).
 
+Usá los íconos de [arrows.svg](assets/arrows.svg) para todas las flechas de la interfaz.
+
 - En escritorio, W y S permiten avanzar y retroceder, A y D desplazan la vista lateralmente y arrastrar orienta la cámara. En móvil, usar los controles táctiles.
 - Los botones de parada desplazan la cámara por el trayecto. El recorrido proyecta imágenes fotorrealistas en WebGL y aplica perspectiva, paralaje y movimiento de cámara. Con movimiento reducido, el cambio de parada es inmediato. Hay una vista por escenas para navegadores sin WebGL.
 - El catálogo incluye 35 fichas del [sitio original](https://prsminerales.com.ar/lista-de-materiales/), con búsqueda, filtros y consulta por WhatsApp.
