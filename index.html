@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explorá las cargas minerales, pigmentos y aditivos de PRS Minerales.">
+<title>PRS Minerales — Expedición mineral</title>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+<script src="assets/world.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="header">
+  <a class="brand" href="./" aria-label="PRS Minerales, inicio"><img src="assets/prs-isotipo.png" alt=""><span><b>PRS</b><small>MINERALES</small></span></a>
+  <nav aria-label="Navegación principal"><a href="#sobre">Quiénes somos</a><a href="lista-de-materiales/">Materiales</a><a href="#contacto">Contacto <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main id="contenido">
+  <section class="hero" id="inicio" aria-labelledby="titulo">
+    <div class="hero-image"></div><div class="hero-shade"></div>
+    <div class="hud-frame" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="coordinate"><span></span> EXPERIENCIA INTERACTIVA 3D</p>
+      <h1 id="titulo">EL MUNDO<br> <em>MINERAL.</em></h1>
+      <p class="hero-copy">Cargas minerales, pigmentos y aditivos<br class="desktop"> para tu industria.</p>
+      <div class="hero-actions">
+        <button class="primary" type="button" id="enter">Iniciar recorrido <span aria-hidden="true">↗</span></button>
+        <a class="secondary" href="lista-de-materiales/">Ver materiales <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <a class="hero-scroll" href="#sobre"><span aria-hidden="true">↓</span> Desplazá para descubrir</a>
+    <div class="hero-location"><b>01</b><span> / 03</span><small>ACCESO A LA CAVERNA</small></div>
+  </section>
+  <section class="about section" id="sobre">
+    <div class="section-heading">
+      <p class="coordinate"><span></span> QUIÉNES SOMOS</p>
+      <h2>Calidad para<br><em>tu industria.</em></h2>
+    </div>
+    <div class="about-copy">
+      <p>Somos una empresa dedicada a comercializar y distribuir cargas minerales, pigmentos y aditivos nacionales e importados para diversas industrias.</p>
+      <p>Brindamos asesoramiento continuo y atención personalizada. La calidad de nuestros materiales y el diálogo permanente con cada cliente son la base de nuestro servicio.</p>
+      <ul class="values"><li>Calidad</li><li>Asesoramiento</li><li>Atención</li><li>Seriedad</li></ul>
+    </div>
+  </section>
+  <section class="catalog-teaser section" aria-labelledby="materiales">
+    <div><p class="coordinate"><span></span> CATÁLOGO TÉCNICO</p><h2 id="materiales">Lista de <em>materiales.</em></h2></div>
+    <a class="primary" href="lista-de-materiales/">Explorar 35 materiales <span aria-hidden="true">↗</span></a>
+  </section>
+  <section class="contact section" id="contacto">
+    <div>
+      <p class="coordinate"><span></span> CONTACTO</p>
+      <h2>Hablemos.</h2>
+      <p class="contact-intro">Contanos qué material necesitás. Te asesoramos para encontrar la opción adecuada para tu industria.</p>
+      <address>
+        <a href="tel:+5491169913339">+54 9 11 6991 3339</a>
+        <a href="mailto:info@prsminerales.com.ar">info@prsminerales.com.ar</a>
+        <a href="mailto:prsminerales@gmail.com">prsminerales@gmail.com</a>
+        <p>Atención: lunes a viernes de 9 a 17 h.<br>Depósito: lunes a viernes de 7 a 12 h y de 13 a 15:30 h.</p>
+      </address>
+    </div>
+    <form id="contact-form">
+      <label>Nombre<input name="nombre" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Teléfono<input name="telefono" type="tel" autocomplete="tel"></label>
+      <label>Mensaje<textarea name="mensaje" rows="4" required></textarea></label>
+      <button class="primary" type="submit">Preparar email <span aria-hidden="true">↗</span></button>
+      <p class="form-note">Abre tu aplicación de correo con la consulta lista para enviar.</p>
+    </form>
+  </section>
+</main>
+<footer><span class="footer-brand"><img src="assets/prs-original.png" alt="PRS Minerales"><small>© Todos los derechos reservados.</small></span><a href="https://www.ideamos.com.ar/">Ideamos</a></footer>
+<a class="wa" href="https://wa.me/5491169913339" aria-label="Consultar por WhatsApp"><span aria-hidden="true">↗</span> WhatsApp</a>
+<dialog id="expedition" aria-labelledby="world-title">
+  <canvas id="world" aria-hidden="true"></canvas>
+  <div class="world-vignette" aria-hidden="true"></div>
+  <div class="world-top">
+    <div><p class="coordinate"><span></span> PRS MINERALES</p><h2 id="world-title">Exploración</h2></div>
+    <button type="button" class="world-button" id="exit">Salir <span aria-hidden="true">×</span></button>
+  </div>
+  <div id="station-marker" class="station-marker" aria-hidden="true"><span>◇</span><b></b></div>
+  <div id="reticle" class="reticle" aria-hidden="true">+</div>
+  <div class="station-panel" id="station-panel" hidden>
+    <p id="station-count" class="coordinate"></p>
+    <h3 id="station-title"></h3>
+    <p id="station-copy"></p>
+    <a class="secondary" id="station-link">Abrir sección <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="world-actions">
+    <p id="world-hint" role="status"></p>
+    <div class="world-nav">
+      <button type="button" class="world-button" id="advance">Caminar a la siguiente parada <span aria-hidden="true">→</span></button>
+      <div class="world-stations" aria-label="Paradas">
+        <button type="button" class="world-button" data-stop="0">01 <span>Empresa</span></button>
+        <button type="button" class="world-button" data-stop="1">02 <span>Materiales</span></button>
+        <button type="button" class="world-button" data-stop="2">03 <span>Contacto</span></button>
+      </div>
+    </div>
+    <div class="touch-controls" aria-label="Mover la cámara">
+      <button class="world-button" type="button" data-move="left" aria-label="Girar a la izquierda">←</button>
+      <button class="world-button" type="button" data-move="forward" aria-label="Avanzar">↑</button>
+      <button class="world-button" type="button" data-move="back" aria-label="Retroceder">↓</button>
+      <button class="world-button" type="button" data-move="right" aria-label="Girar a la derecha">→</button>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>
