@@ -9,13 +9,17 @@ Sitio estático en HTML, CSS y JavaScript. Servir la raíz del repositorio o abr
 Usá los íconos de [arrows.svg](assets/arrows.svg) para todas las flechas de la interfaz.
 
 - En escritorio, arrastrá para mirar y usá la rueda para acercar o alejar. Mayús + rueda desplaza la cámara a la parada siguiente o anterior. Podés hacer clic en una parada en la escena, usar W y S para caminar o A y D para desplazarte lateralmente. En móvil, arrastrá, pellizcá para hacer zoom o usá los controles táctiles.
+- Fuera del recorrido, [Lenis 1.3.32](https://github.com/darkroomengineering/lenis) suaviza la rueda. La barra se compacta al pie al desplazarse y vuelve arriba al llegar al inicio. Con movimiento reducido, el desplazamiento es nativo.
 - Los botones de parada desplazan la cámara por el trayecto. El recorrido proyecta imágenes fotorrealistas en WebGL y aplica perspectiva, paralaje y movimiento de cámara. Con movimiento reducido, el cambio de parada es inmediato. Hay una vista por escenas para navegadores sin WebGL.
+- En la parada de Materiales podés examinar muestras de cuarzo, ultramar y antiespumantes, y abrir sus fichas en el catálogo.
 - El catálogo incluye 35 fichas del [sitio original](https://prsminerales.com.ar/lista-de-materiales/), con búsqueda, filtros y consulta por WhatsApp.
 - El formulario prepara un correo en la aplicación del visitante. El selector telefónico usa [International Telephone Input 29.5.0](https://github.com/jackocnr/intl-tel-input/tree/v29.5.0), alojado con el sitio, con Argentina (+54) como país inicial.
 
 ## Dirección visual
 
 Las imágenes del recorrido se generaron con ImageGen integrado. Los paneles y las capas de fondo toman como referencia los patrones [Expandable Screen](https://www.cult-ui.com/docs/components/expandable-screen.md) y [Background Media](https://www.cult-ui.com/docs/components/bg-media.md) de Cult UI.
+
+El botón principal del CTA del catálogo adapta en CSS el efecto de [Border Beam Button](https://www.cult-ui.com/docs/components/border-beam-button) de Cult UI. Un reflejo recorre el borde al pasar el cursor o enfocar el botón con el teclado.
 
 [Portada cian](assets/caverna-cian.jpg), a partir de la portada anterior. Prompt utilizado:
 
@@ -32,6 +36,10 @@ Las tres escenas usan este prompt con la descripción específica de cada parada
 [Fondo de contacto](assets/contacto-cuarzo.jpg), generado con ImageGen integrado. Prompt utilizado:
 
 > Use case: photorealistic-natural. Asset: wide 16:9 ultra-realistic cinematic macro photograph for the contact section of PRS Minerales' immersive charcoal and cyan industrial minerals website. A close geological cross-section of fine-grained midnight-black slate with several distinct large shattered and translucent smoky blue quartz facets, hairline cracks, intricate microscopic layering and a thin icy cyan rim of grazing reflected light. Art direction: the interesting lit quartz occupies the lower right two-thirds, mostly the right edge and bottom edge, with broad calm black-blue shadows upper left for copy overlay. Medium-contrast indigo graphite gradients and sparse cyan silver highlights, very dark overall yet the crystals should be recognizable and detailed. Natural mineral imperfections, world-class luxury editorial material photography, cool low-key directional studio light, realistic shadows, clean, dramatic and tangible. A tightly cropped rock specimen, not a landscape or cave, no text, no logos, no props, no graphics, no people.
+
+[Fondo del CTA del catálogo](assets/cta-cristal.jpg), generado con ImageGen integrado. Prompt utilizado:
+
+> Use case: stylized-concept. Asset: ultra-realistic cinematic landscape 16:9 website CTA background for PRS Minerales' graphite and icy cyan mineral expedition. Dark charcoal slate and a large striking natural cluster of smoky-clear quartz prisms on a rough slate formation on the far right. The several glasslike long tips and chipped faceted crystal surfaces must look truly photographed, with minute internal inclusions, sharply defined near surfaces, rich fractures, reflective silver details and directional white-cyan grazing light. One strong cool cyan-white light source beyond the right corner produces an elegant angular shaft grazing along crystal ridges, intense but naturally plausible concentrated turquoise edge reflections on the right and softly dissipating deep navy left. The left 45 percent remains dark charcoal shadow, open unobstructed low-texture space for white text. Low-eye editorial macro perspective on the specimen with cinematic geological depth. Fine mineral grain, photoreal optical refraction and accurate shadows; dramatic beauty on right without looking like a fantasy illustration. No words, no text, no logos, no marks, no water, no fixtures, no hands, no people, no symbols.
 
 [Imagen de formulación industrial](assets/formulacion-industrial.jpg), generada con ImageGen integrado. Prompt utilizado:
 

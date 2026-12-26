@@ -3,6 +3,9 @@
   const header = toggle.closest('.header');
   const navigation = document.getElementById(toggle.getAttribute('aria-controls'));
   const compact = matchMedia('(max-width: 610px)');
+  const root = document.documentElement;
+  let docked = false;
+  let dockFrame = 0;
 
   function setExpanded(expanded) {
     toggle.setAttribute('aria-expanded', String(expanded));
@@ -10,6 +13,18 @@
 
   function isExpanded() {
     return toggle.getAttribute('aria-expanded') === 'true';
+  }
+
+  function updateDock() {
+    dockFrame = 0;
+    const shouldDock = window.scrollY > (docked ? 24 : 56);
+    if (docked === shouldDock) return;
+    docked = shouldDock;
+    if (isExpanded()) {
+      if (navigation.contains(document.activeElement)) toggle.focus({preventScroll: true});
+      setExpanded(false);
+    }
+    root.classList.toggle('nav-docked', docked);
   }
 
   header.dataset.navReady = '';
@@ -35,6 +50,10 @@
     else if (!compact.matches && document.activeElement === toggle) navigation.querySelector('a').focus();
     setExpanded(false);
   });
+  window.addEventListener('scroll', () => {
+    if (!dockFrame) dockFrame = requestAnimationFrame(updateDock);
+  }, {passive: true});
+  updateDock();
 
   const localSections = new Map();
   for (const link of navigation.querySelectorAll('a[href^="#"]')) {

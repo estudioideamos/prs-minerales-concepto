@@ -29,7 +29,7 @@
     const glow = context.createRadialGradient(12, 12, 0, 12, 12, 12);
     glow.addColorStop(0, '#effbff');
     glow.addColorStop(.17, '#c7f7ff');
-    glow.addColorStop(.35, '#75dbff75');
+    glow.addColorStop(.36, '#75dbff9c');
     glow.addColorStop(1, '#52b7ff00');
     context.fillStyle = glow;
     context.fillRect(0, 0, 24, 24);
@@ -60,10 +60,11 @@
     if (!lightSprite) return;
     canvas.className = 'fx-dust';
     canvas.setAttribute('aria-hidden', 'true');
-    scene.host.insertBefore(canvas, scene.host.querySelector('.hero-shade,.world-vignette'));
+    if (scene.host === hero) scene.host.querySelector('.hero-shade').after(canvas);
+    else scene.host.insertBefore(canvas, scene.host.querySelector('.world-vignette'));
     scene.canvas = canvas;
     scene.context = context;
-    scene.particles = Array.from({length: 54}, () => ({
+    scene.particles = Array.from({length: scene.host === hero ? 70 : 54}, () => ({
       x: scene.host === hero ? .24 + Math.random() * .76 : Math.random(),
       y: Math.random(),
       depth: Math.random(),
@@ -96,16 +97,25 @@
         if (!sceneIsActive(scene)) continue;
         const {context, width, height, particles} = scene;
         context.clearRect(0, 0, width, height);
-        const count = width < 600 ? 25 : particles.length;
+        const inHero = scene.host === hero;
+        const count = width < 600 ? (inHero ? 36 : 25) : particles.length;
         for (let index = 0; index < count; index++) {
           const particle = particles[index];
           const phase = particle.phase + seconds * (.24 + particle.depth * .28);
           const x = particle.x * width + Math.sin(phase) * (5 + 19 * particle.depth);
           const travel = (particle.y + 1 - (seconds * (.004 + particle.depth * .012)) % 1) % 1;
           const y = travel * height;
-          const size = 4 + particle.depth * 10;
-          context.globalAlpha = (.16 + particle.depth * .42) * (.68 + .3 * Math.sin(phase * 2));
+          const size = 4 + particle.depth * (inHero ? 13 : 10);
+          const pulse = .64 + .34 * Math.sin(phase * 2);
+          context.globalAlpha = (inHero ? .27 + particle.depth * .56 : .16 + particle.depth * .42) * pulse;
           context.drawImage(lightSprite, x - size / 2, y - size / 2, size, size);
+          if (inHero && index % 9 === 0 && pulse > .76) {
+            const flare = (pulse - .76) * 4.3;
+            context.globalAlpha = flare * .67;
+            context.fillStyle = '#cefaff';
+            context.fillRect(x - size * .45, y, size * .9, .65);
+            context.fillRect(x, y - size * .45, .65, size * .9);
+          }
         }
         context.globalAlpha = 1;
       }

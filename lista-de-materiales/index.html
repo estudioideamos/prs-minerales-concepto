@@ -7,13 +7,16 @@
 <title>Lista de materiales — PRS Minerales</title>
 <link rel="icon" href="../assets/prs-isotipo.png" type="image/png">
 <link rel="stylesheet" href="../assets/intl-tel-input/css/intlTelInput.min.css">
-<link rel="stylesheet" href="../assets/site.css?v=atmosfera">
-<link rel="stylesheet" href="../assets/motion.css?v=atmosfera">
-<script src="../assets/navigation.js?v=atmosfera" defer></script>
-<script src="../assets/motion.js?v=atmosfera" defer></script>
+<link rel="stylesheet" href="../assets/lenis/lenis.css">
+<link rel="stylesheet" href="../assets/site.css?v=reflejos-minerales">
+<link rel="stylesheet" href="../assets/motion.css?v=reflejos-minerales">
+<script src="../assets/navigation.js?v=menu-inferior" defer></script>
+<script src="../assets/lenis/lenis.min.js" defer></script>
+<script src="../assets/scroll.js" defer></script>
+<script src="../assets/motion.js?v=expedicion-material" defer></script>
 <script src="../assets/catalog.js?v=origen" defer></script>
 </head>
-<body>
+<body id="arriba">
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="header">
   <a class="brand" href="../" aria-label="PRS Minerales, inicio"><img src="../assets/prs-original.png" alt="" width="1422" height="200"></a>
@@ -279,7 +282,7 @@
           </div>
         </div>
       </article>
-      <article class="card" data-category="Cargas minerales" data-origin-alias="nacional">
+      <article class="card" id="cuarzo-molido" data-category="Cargas minerales" data-origin-alias="nacional">
         <div class="card-content">
           <div class="card-sample">
             <img src="../assets/materiales/cuarzo-molido.webp" alt="" width="224" height="224" loading="lazy" decoding="async">
@@ -309,7 +312,7 @@
           <a href="https://wa.me/5491169913339?text=Hola%2C%20quisiera%20consultar%20por%20Arena%20molida." aria-label="Consultar por Arena molida">Consultar <svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../assets/arrows.svg?v=chevrons#chevron-right"></use></svg></a>
         </div>
       </article>
-      <article class="card" data-category="Aditivos">
+      <article class="card" id="antiespumantes" data-category="Aditivos">
         <div class="card-content">
           <div class="card-sample">
             <img src="../assets/materiales/antiespumantes.webp" alt="" width="224" height="224" loading="lazy" decoding="async">
@@ -560,7 +563,7 @@
           </div>
         </div>
       </article>
-      <article class="card" data-category="Pigmentos">
+      <article class="card" id="ultramar-u456" data-category="Pigmentos">
         <div class="card-content">
           <div class="card-sample">
             <img src="../assets/materiales/ultramar-u456.webp" alt="" width="224" height="224" loading="lazy" decoding="async">
@@ -631,16 +634,25 @@
     <div class="catalog-help-panel">
       <div class="catalog-help-copy">
         <h2 id="catalog-help-title">¿Qué material <em>necesitás?</em></h2>
-        <p>Contanos qué material buscás o para qué proceso lo necesitás. Te ayudamos a elegir la opción adecuada.</p>
+        <p>Te ayudamos a elegir el material y la granulometría para tu proceso.</p>
         <div class="catalog-help-actions">
-          <a class="primary catalog-help-whatsapp" href="https://wa.me/5491169913339?text=Hola%2C%20estoy%20consultando%20el%20cat%C3%A1logo%20de%20PRS%20Minerales%20y%20quisiera%20asesoramiento."><span class="catalog-whatsapp-icon" aria-hidden="true"></span> Consultar por WhatsApp</a>
+          <a class="primary catalog-help-whatsapp" href="https://wa.me/5491169913339?text=Hola%2C%20estoy%20consultando%20el%20cat%C3%A1logo%20de%20PRS%20Minerales%20y%20quisiera%20asesoramiento."><span class="catalog-whatsapp-icon" aria-hidden="true"></span> Consultar por WhatsApp<span class="cta-border-light" aria-hidden="true"></span></a>
           <a class="secondary" href="../#contact-form">Ir al formulario <svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../assets/arrows.svg?v=chevrons#chevron-right"></use></svg></a>
         </div>
       </div>
     </div>
   </section>
 </main>
-<footer><span class="footer-brand"><img src="../assets/prs-original.png" alt="PRS Minerales"><small>© Todos los derechos reservados.</small></span><a class="footer-credit" href="https://ideamos.com.ar/"><span>Experiencia mineral diseñada por</span><img src="../assets/ideamos-light.webp" alt="Ideamos" width="870" height="213" loading="lazy"></a></footer>
+<footer class="site-footer" id="pie">
+  <div class="footer-row">
+    <a class="footer-brand" href="../" aria-label="PRS Minerales, inicio"><img src="../assets/prs-original.png" alt="" width="1422" height="200" loading="lazy"></a>
+    <a class="footer-top-link" href="#arriba">Volver arriba <span><svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../assets/arrows.svg?v=chevrons#chevron-up"></use></svg></span></a>
+  </div>
+  <div class="footer-base">
+    <small>© PRS Minerales. Todos los derechos reservados.</small>
+    <a class="footer-credit" href="https://ideamos.com.ar/"><span>Experiencia mineral diseñada por</span><img src="../assets/ideamos-light.webp" alt="Ideamos" width="870" height="213" loading="lazy"></a>
+  </div>
+</footer>
 <a class="wa" href="https://wa.me/5491169913339" aria-label="Consultar por WhatsApp"><img src="../assets/whatsapp.svg" alt="" width="28" height="28"></a>
 </body>
 </html>

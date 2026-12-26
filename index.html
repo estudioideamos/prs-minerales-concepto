@@ -7,15 +7,18 @@
 <title>PRS Minerales — Expedición mineral</title>
 <link rel="icon" href="assets/prs-isotipo.png" type="image/png">
 <link rel="stylesheet" href="assets/intl-tel-input/css/intlTelInput.min.css">
-<link rel="stylesheet" href="assets/site.css?v=atmosfera">
-<link rel="stylesheet" href="assets/motion.css?v=atmosfera">
-<script src="assets/navigation.js?v=atmosfera" defer></script>
-<script src="assets/motion.js?v=atmosfera" defer></script>
+<link rel="stylesheet" href="assets/lenis/lenis.css">
+<link rel="stylesheet" href="assets/site.css?v=reflejos-minerales">
+<link rel="stylesheet" href="assets/motion.css?v=reflejos-minerales">
+<script src="assets/navigation.js?v=menu-inferior" defer></script>
+<script src="assets/lenis/lenis.min.js" defer></script>
+<script src="assets/scroll.js" defer></script>
+<script src="assets/motion.js?v=expedicion-material" defer></script>
 <script src="assets/intl-tel-input/js/intlTelInputWithUtils.min.js" defer></script>
 <script type="module" src="assets/site.js?v=contacto-internacional"></script>
-<script src="assets/world.js?v=muestras-y-botones" defer></script>
+<script src="assets/world.js?v=expedicion-material" defer></script>
 </head>
-<body>
+<body id="arriba">
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="header">
   <a class="brand" href="./" aria-label="PRS Minerales, inicio"><img src="assets/prs-original.png" alt="" width="1422" height="200"></a>
@@ -104,9 +107,18 @@
     </form>
   </section>
 </main>
-<footer><span class="footer-brand"><img src="assets/prs-original.png" alt="PRS Minerales"><small>© Todos los derechos reservados.</small></span><a class="footer-credit" href="https://ideamos.com.ar/"><span>Experiencia mineral diseñada por</span><img src="assets/ideamos-light.webp" alt="Ideamos" width="870" height="213" loading="lazy"></a></footer>
+<footer class="site-footer" id="pie">
+  <div class="footer-row">
+    <a class="footer-brand" href="#arriba" aria-label="PRS Minerales, inicio"><img src="assets/prs-original.png" alt="" width="1422" height="200" loading="lazy"></a>
+    <a class="footer-top-link" href="#arriba">Volver arriba <span><svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/arrows.svg?v=chevrons#chevron-up"></use></svg></span></a>
+  </div>
+  <div class="footer-base">
+    <small>© PRS Minerales. Todos los derechos reservados.</small>
+    <a class="footer-credit" href="https://ideamos.com.ar/"><span>Experiencia mineral diseñada por</span><img src="assets/ideamos-light.webp" alt="Ideamos" width="870" height="213" loading="lazy"></a>
+  </div>
+</footer>
 <a class="wa" href="https://wa.me/5491169913339" aria-label="Consultar por WhatsApp"><img src="assets/whatsapp.svg" alt="" width="28" height="28"></a>
-<dialog id="expedition" aria-labelledby="world-title">
+<dialog id="expedition" aria-labelledby="world-title" data-lenis-prevent>
   <div id="world-fallback" aria-hidden="true"></div>
   <canvas id="world" aria-hidden="true"></canvas>
   <div class="world-vignette" aria-hidden="true"></div>
@@ -122,12 +134,31 @@
     </div>
   </div>
   <button type="button" id="station-marker" class="station-marker" hidden><span><svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/arrows.svg?v=chevrons#chevron-up"></use></svg></span><b></b></button>
+  <button type="button" id="sample-marker" class="station-marker world-sample-marker" aria-expanded="false" aria-controls="world-samples" hidden><span><img src="assets/prs-isotipo.png" alt="" width="21" height="14"></span><b>Examinar muestras</b></button>
   <div id="reticle" class="reticle" aria-hidden="true">+</div>
   <div class="station-panel" id="station-panel" hidden>
     <p id="station-count" class="coordinate"></p>
     <h3 id="station-title"></h3>
     <p id="station-copy"></p>
-    <a class="secondary" id="station-link">Abrir sección <svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/arrows.svg?v=chevrons#chevron-right"></use></svg></a>
+    <div class="station-actions">
+      <a class="secondary" id="station-link">Abrir sección <svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/arrows.svg?v=chevrons#chevron-right"></use></svg></a>
+      <button class="secondary" type="button" id="sample-toggle" aria-expanded="false" aria-controls="world-samples" hidden>Ver muestras</button>
+    </div>
+    <div id="world-samples" class="world-samples" hidden>
+      <div class="sample-picker" role="group" aria-label="Elegí una muestra">
+        <button class="world-button" type="button" data-sample="0" aria-pressed="true">Cuarzo</button>
+        <button class="world-button" type="button" data-sample="1" aria-pressed="false">Ultramar</button>
+        <button class="world-button" type="button" data-sample="2" aria-pressed="false">Antiespumantes</button>
+      </div>
+      <div class="world-sample-detail" aria-live="polite">
+        <img id="world-sample-image" src="assets/materiales/cuarzo-molido.webp" alt="" width="84" height="84" loading="lazy" decoding="async">
+        <div>
+          <strong id="world-sample-name">Cuarzo molido</strong>
+          <p id="world-sample-spec">Distintos cortes de granulometría. Origen: Argentina.</p>
+          <a id="world-sample-link" href="lista-de-materiales/#cuarzo-molido">Ver ficha en el catálogo <svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/arrows.svg?v=chevrons#chevron-right"></use></svg></a>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="world-actions">
     <p id="world-hint" role="status"></p>

@@ -6,6 +6,12 @@
     {name: 'Lista de materiales', short: 'Materiales', copy: 'Explorá las 35 fichas y buscá por producto, origen, malla o categoría.', href: 'lista-de-materiales/'},
     {name: 'Contacto', short: 'Contacto', copy: 'Consultanos por materiales, presentaciones y asesoramiento para tu industria.', href: '#contacto'},
   ];
+  const routePoints = [{x:.63,y:.72}, {x:.52,y:.69}, {x:.54,y:.70}, {x:.52,y:.68}];
+  const samples = [
+    {id:'cuarzo-molido', name:'Cuarzo molido', spec:'Distintos cortes de granulometría. Origen: Argentina.'},
+    {id:'ultramar-u456', name:'Pigmento azul de ultramar U-456', spec:'Dispersable. Marca Nubiola®. Origen: Colombia.'},
+    {id:'antiespumantes', name:'Antiespumantes', spec:'DQ-62 y DQ-73. Consultá las presentaciones de cada variante.'},
+  ];
   const dialog = document.querySelector('#expedition');
   const canvas = document.querySelector('#world');
   const fallback = document.querySelector('#world-fallback');
@@ -15,6 +21,14 @@
   const panel = document.querySelector('#station-panel');
   const marker = document.querySelector('#station-marker');
   const markerLabel = marker.querySelector('b');
+  const sampleMarker = document.querySelector('#sample-marker');
+  const sampleToggle = document.querySelector('#sample-toggle');
+  const samplePanel = document.querySelector('#world-samples');
+  const sampleImage = document.querySelector('#world-sample-image');
+  const sampleName = document.querySelector('#world-sample-name');
+  const sampleSpec = document.querySelector('#world-sample-spec');
+  const sampleLink = document.querySelector('#world-sample-link');
+  const sampleButtons = [...samplePanel.querySelectorAll('[data-sample]')];
   const advance = document.querySelector('#advance');
   const zoomControls = document.querySelector('#world-zoom');
   const zoomIn = document.querySelector('#zoom-in');
@@ -92,8 +106,9 @@
         vec2 farUv = project(vPosition, uAspect.y, uTravel.y);
         vec3 nearView = texture2D(uFrom, nearUv).rgb;
         vec3 farView = texture2D(uTo, farUv).rgb;
-        float fade = smoothstep(.37, .69, uTravel.z);
-        float passage = 1.0 - .36 * sin(fade * 3.14159);
+        float fade = smoothstep(.36, .70, uTravel.z + vPosition.x * .048);
+        float middle = sin(smoothstep(.27, .80, uTravel.z) * 3.14159);
+        float passage = 1.0 - middle * (.24 + .18 * abs(vPosition.x));
         float rim = smoothstep(.26, 1.52, length(vPosition * vec2(.72, .94)));
         gl_FragColor = vec4(mix(nearView, farView, fade) * passage * (1.0 - rim * .2), 1.0);
       }
@@ -186,12 +201,47 @@
     }
   }
 
+  function placeMarker(element, point) {
+    const source = images?.[fallbackIndex];
+    const aspect = source?.naturalWidth ? source.naturalWidth / source.naturalHeight : 1.78;
+    const viewport = canvas.clientWidth / Math.max(1, canvas.clientHeight);
+    const spanX = Math.min(1, viewport / aspect) * .8 / camera.zoom;
+    const spanY = Math.min(1, aspect / viewport) * .8 / camera.zoom;
+    const viewX = Math.tan(camera.yaw) * 1.4 / aspect + camera.side * .4;
+    const viewY = Math.tan(camera.pitch) * 1.4;
+    const screenX = 50 + 50 * (point.x * 2 - 1 - viewX) / spanX;
+    const screenY = 50 - 50 * (1 - point.y * 2 - viewY) / spanY;
+    element.style.left = clamp(screenX, 13, 87) + '%';
+    element.style.top = clamp(screenY, 31, coarsePointer.matches ? 60 : 79) + '%';
+  }
+
+  function showSamples(expanded) {
+    samplePanel.hidden = !expanded;
+    panel.classList.toggle('samples-open', expanded);
+    sampleMarker.setAttribute('aria-expanded', String(expanded));
+    sampleToggle.setAttribute('aria-expanded', String(expanded));
+    sampleToggle.textContent = expanded ? 'Volver a la parada' : 'Ver muestras';
+  }
+
+  function selectSample(index) {
+    const sample = samples[index];
+    sampleImage.src = new URL('materiales/' + sample.id + '.webp', assetRoot).href;
+    sampleName.textContent = sample.name;
+    sampleSpec.textContent = sample.spec;
+    sampleLink.href = 'lista-de-materiales/#' + sample.id;
+    for (const [position, button] of sampleButtons.entries()) {
+      button.setAttribute('aria-pressed', String(position === index));
+    }
+  }
+
   function updateInterface() {
     const nearest = Math.round(camera.position);
     const here = nearest > 0 && Math.abs(camera.position - nearest) < .13 ? nearest - 1 : -1;
     if (here !== activeStation) {
       activeStation = here;
       panel.hidden = here < 0;
+      sampleToggle.hidden = here !== 1;
+      if (!samplePanel.hidden) showSamples(false);
       for (const [index, button] of stopButtons.entries()) {
         if (index === here) button.setAttribute('aria-current', 'step');
         else button.removeAttribute('aria-current');
@@ -212,12 +262,13 @@
     if (atEnd && document.activeElement === marker) stopButtons[2].focus();
     marker.hidden = atEnd || !render;
     if (!marker.hidden) {
-      marker.style.left = clamp(50 - (camera.yaw * 45 + camera.side * 14) * camera.zoom, 24, 76) + '%';
-      const markerHeight = coarsePointer.matches && here >= 0 ? 37 : 60;
-      marker.style.top = clamp(markerHeight + camera.pitch * 65 * camera.zoom, 25, 72) + '%';
+      const point = routePoints[fallbackIndex] ?? routePoints[0];
+      placeMarker(marker, coarsePointer.matches && here >= 0 ? {x:point.x,y:.46} : point);
       const label = 'Ir a ' + stations[nextStation - 1].short;
       if (markerLabel.textContent !== label) markerLabel.textContent = label;
     }
+    sampleMarker.hidden = here !== 1 || !render || !samplePanel.hidden;
+    if (!sampleMarker.hidden) placeMarker(sampleMarker, {x:coarsePointer.matches ? .58 : .73, y:.49});
   }
 
   function tick(time) {
@@ -335,6 +386,13 @@
   });
   advance.addEventListener('click', () => moveOneStop(1, true));
   marker.addEventListener('click', () => goTo(nextStation));
+  sampleMarker.addEventListener('click', () => {
+    showSamples(true);
+    sampleToggle.focus({preventScroll:true});
+  });
+  sampleToggle.addEventListener('click', () => showSamples(samplePanel.hidden));
+  sampleButtons.forEach((button, index) => button.addEventListener('click', () => selectSample(index)));
+  sampleLink.addEventListener('click', () => dialog.close());
   canvas.addEventListener('dblclick', () => moveOneStop(1));
   zoomIn.addEventListener('click', () => changeZoom(1.25));
   zoomOut.addEventListener('click', () => changeZoom(1 / 1.25));
@@ -348,6 +406,7 @@
 
   dialog.addEventListener('wheel', (event) => {
     if (!render) return;
+    if (!event.shiftKey && !event.ctrlKey && panel.contains(event.target) && panel.scrollHeight > panel.clientHeight) return;
     const raw = event.deltaY || event.deltaX;
     if (!raw) return;
     event.preventDefault();
