@@ -7,14 +7,24 @@
 <title>Lista de materiales — PRS Minerales</title>
 <link rel="icon" href="../assets/prs-isotipo.png" type="image/png">
 <link rel="stylesheet" href="../assets/intl-tel-input/css/intlTelInput.min.css">
-<link rel="stylesheet" href="../assets/site.css?v=consulta-material">
+<link rel="stylesheet" href="../assets/site.css?v=menu-prs">
+<script src="../assets/navigation.js" defer></script>
 <script src="../assets/catalog.js?v=origen" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="header">
   <a class="brand" href="../" aria-label="PRS Minerales, inicio"><img src="../assets/prs-original.png" alt="" width="1422" height="200"></a>
-  <nav aria-label="Navegación principal"><a href="../#sobre">Quiénes somos</a><a href="./" aria-current="page">Materiales</a><a href="../#contacto">Contacto</a></nav>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+    Menú <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="nav-open-icon" d="M4 8h16m-16 8h16"/><path class="nav-close-icon" d="m6 6 12 12M18 6 6 18"/></svg>
+  </button>
+  <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+    <div class="site-nav-tabs">
+      <a class="site-nav-link" href="../#sobre">Quiénes somos</a>
+      <a class="site-nav-link" href="./" aria-current="page">Materiales</a>
+    </div>
+    <a class="site-nav-contact" href="../#contacto">Contacto</a>
+  </nav>
 </header>
 <main id="contenido">
   <section class="catalog-hero section">
