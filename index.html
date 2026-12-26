@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="PRS Minerales comercializa y distribuye cargas minerales, pigmentos y aditivos nacionales e importados para la industria.">
 <title>PRS Minerales — Expedición mineral</title>
-<link rel="stylesheet" href="assets/site.css?v=formulacion-integrada">
-<script src="assets/site.js" defer></script>
+<link rel="stylesheet" href="assets/intl-tel-input/css/intlTelInput.min.css">
+<link rel="stylesheet" href="assets/site.css?v=contacto-internacional">
+<script src="assets/intl-tel-input/js/intlTelInputWithUtils.min.js" defer></script>
+<script type="module" src="assets/site.js?v=contacto-internacional"></script>
 <script src="assets/world.js?v=cian" defer></script>
 </head>
 <body>
@@ -76,7 +78,10 @@
       <div class="contact-fields">
         <label>Nombre<input name="nombre" required autocomplete="name" placeholder="Tu nombre"></label>
         <label>Email<input name="email" type="email" required autocomplete="email" placeholder="tu@email.com"></label>
-        <label class="contact-wide"><span>Teléfono <small>Opcional</small></span><input name="telefono" type="tel" autocomplete="tel" placeholder="Código de área y número"></label>
+        <div class="contact-phone contact-wide">
+          <label for="contact-phone">Teléfono <small>Opcional</small></label>
+          <input id="contact-phone" name="telefono" type="tel" autocomplete="tel" placeholder="Código de área y número">
+        </div>
         <label class="contact-wide">Mensaje<textarea name="mensaje" rows="4" required placeholder="¿Qué material o especificación necesitás?"></textarea></label>
       </div>
       <div class="contact-submit">

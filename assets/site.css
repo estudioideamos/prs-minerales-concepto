@@ -226,3 +226,44 @@ footer{align-items:center;flex-wrap:wrap;gap:24px}.footer-credit{display:inline-
   }
   .catalog-hero{--catalog-shade:linear-gradient(90deg,#061121fa,#0c182ab8 63%,#0b18266d);background-position:center,center,56% center}
 }
+/* Contact form and international phone selector */
+.contact-form h3{margin-bottom:21px}
+.contact-fields{gap:16px 12px;align-items:start}
+.contact-fields label{align-content:start}
+.contact-fields > label{min-width:0}
+.contact-phone{display:grid;gap:7px;min-width:0}
+.contact-phone label{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.contact-phone .iti{display:block;width:100%}
+.contact-fields :is(input,textarea){border-color:#7b9ab656;background:#091524}
+.contact-fields :is(input,textarea):hover{border-color:#7b9ab699}
+.contact-fields textarea{min-height:116px}
+.contact-submit .form-note{max-width:390px}
+.iti{
+  --iti-border-color:#36526b;
+  --iti-country-selector-bg:#101f31;
+  --iti-hover-color:#28445d;
+  --iti-icon-color:#b3d3e8;
+  font:500 13px/1.45 var(--body);
+  color:#e0edf8;
+}
+.contact-phone .iti__selected-country{
+  border-inline-end:1px solid #7b9ab656;
+  background:#15283c;
+  padding-inline-end:9px;
+}
+.contact-phone .iti__selected-country:hover{background:#1d344a}
+.contact-phone .iti__selected-country:focus-visible{outline-offset:-3px}
+.iti .iti__arrow,.iti .iti__arrow--up{
+  width:11px;
+  height:11px;
+  margin-top:0;
+  border:0;
+  transform:none;
+  background:var(--iti-icon-color);
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m2 4 4 4 4-4' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.iti .iti__arrow--up{transform:rotate(180deg)}
+.iti .iti__search-input{font:inherit;color:#eef7ff;background-color:#0c1827}
+.iti .iti__search-input::placeholder{color:#b3c7da}
+.iti .iti__country{min-height:40px}
+.iti .iti__dial-code{color:#b4cada}
