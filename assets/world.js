@@ -1,6 +1,6 @@
 (() => {
   const assetRoot = new URL('.', document.currentScript.src);
-  const sceneFiles = ['caverna-cian.jpg', 'recorrido-empresa.jpg', 'recorrido-materiales.jpg', 'recorrido-contacto.jpg'];
+  const sceneNames = ['caverna-cian', 'recorrido-empresa', 'recorrido-materiales', 'recorrido-contacto'];
   const stations = [
     {name: 'Quiénes somos', short: 'Empresa', copy: 'Comercializamos y distribuimos cargas minerales, pigmentos y aditivos nacionales e importados.', href: '#sobre'},
     {name: 'Lista de materiales', short: 'Materiales', copy: 'Explorá las 35 fichas y buscá por producto, origen, malla o categoría.', href: 'lista-de-materiales/'},
@@ -13,6 +13,7 @@
     {id:'antiespumantes', name:'Antiespumantes', spec:'DQ-62 y DQ-73. Consultá las presentaciones de cada variante.'},
   ];
   const dialog = document.querySelector('#expedition');
+  const cover = document.querySelector('.hero-image img');
   const canvas = document.querySelector('#world');
   const fallback = document.querySelector('#world-fallback');
   const enter = document.querySelector('#enter');
@@ -44,19 +45,28 @@
   const keys = new Set();
   const pointers = new Map();
   const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
-  let render, images, frame, travel, held, lastTime, activeStation, fallbackIndex;
+  const images = sceneNames.map(() => {
+    const image = new Image();
+    image.decoding = 'async';
+    image.addEventListener('load', requestFrame);
+    return image;
+  });
+  let render, travel, held, lastTime, activeStation, fallbackIndex;
+  let frame = 0;
   let nextStation = 1;
   let lastTravelWheel = -Infinity;
 
-  function loadImages() {
-    if (images) return images;
-    images = sceneFiles.map((file) => {
-      const image = new Image();
-      image.decoding = 'async';
-      image.src = new URL(file, assetRoot).href;
-      return image;
-    });
-    return images;
+  function requestScene(index, priority = 'low') {
+    const image = images[index];
+    if (!image.src) {
+      const avif = cover.currentSrc.endsWith('.avif');
+      const original = new URL(sceneNames[index] + '.jpg', assetRoot).href;
+      image.fetchPriority = priority;
+      if (avif) image.addEventListener('error', () => { image.src = original; }, {once: true});
+      image.src = avif ? new URL(sceneNames[index] + '.avif', assetRoot).href : original;
+    } else if (!image.complete && priority === 'high' && image.fetchPriority !== priority) {
+      image.fetchPriority = priority;
+    }
   }
 
   // Each view is projected through a perspective camera. The relief controls
@@ -106,15 +116,21 @@
       }
 
       void main() {
-        vec2 nearUv = project(vPosition, uAspect.x, uTravel.x);
-        vec2 farUv = project(vPosition, uAspect.y, uTravel.y);
-        vec3 nearView = texture2D(uFrom, nearUv).rgb;
-        vec3 farView = texture2D(uTo, farUv).rgb;
         float fade = smoothstep(.36, .70, uTravel.z + vPosition.x * .048);
+        vec3 view;
+        if (fade <= 0.0) {
+          view = texture2D(uFrom, project(vPosition, uAspect.x, uTravel.x)).rgb;
+        } else if (fade >= 1.0) {
+          view = texture2D(uTo, project(vPosition, uAspect.y, uTravel.y)).rgb;
+        } else {
+          vec3 nearView = texture2D(uFrom, project(vPosition, uAspect.x, uTravel.x)).rgb;
+          vec3 farView = texture2D(uTo, project(vPosition, uAspect.y, uTravel.y)).rgb;
+          view = mix(nearView, farView, fade);
+        }
         float middle = sin(smoothstep(.27, .80, uTravel.z) * 3.14159);
         float passage = 1.0 - middle * (.24 + .18 * abs(vPosition.x));
         float rim = smoothstep(.26, 1.52, length(vPosition * vec2(.72, .94)));
-        gl_FragColor = vec4(mix(nearView, farView, fade) * passage * (1.0 - rim * .2), 1.0);
+        gl_FragColor = vec4(view * passage * (1.0 - rim * .2), 1.0);
       }
     `;
 
@@ -145,7 +161,7 @@
     gl.uniform1i(gl.getUniformLocation(program, 'uFrom'), 0);
     gl.uniform1i(gl.getUniformLocation(program, 'uTo'), 1);
 
-    const textures = loadImages().map((image) => {
+    const textures = images.map((image) => {
       const texture = gl.createTexture();
       const state = {texture, aspect: 1, ready: false};
       function attach() {
@@ -159,7 +175,7 @@
         state.aspect = image.naturalWidth / image.naturalHeight;
         state.ready = true;
       }
-      if (image.complete) attach();
+      if (image.complete && image.naturalWidth) attach();
       else image.addEventListener('load', attach, {once: true});
       return state;
     });
@@ -168,8 +184,9 @@
     return (start, end, mix, reduced) => {
       if (gl.isContextLost()) return false;
       const first = textures[start], second = textures[end];
-      if (!first.ready || (mix > .37 && !second.ready)) return false;
+      if (!first.ready) return false;
       const target = second.ready ? second : first;
+      if (!second.ready) mix = Math.min(mix, .30);
       const cssWidth = Math.max(1, canvas.clientWidth);
       const cssHeight = Math.max(1, canvas.clientHeight);
       // Increase detail on dense displays within a practical GPU pixel budget.
@@ -202,14 +219,13 @@
     const start = Math.floor(camera.position);
     const end = Math.min(3, start + 1);
     const mix = camera.position - start;
-    // Keep the canvas measurable while it waits for its first image.
-    const painted = render?.(start, end, mix, reducedMotion.matches) ?? false;
-    canvas.style.visibility = painted ? 'visible' : 'hidden';
+    requestScene(start, 'high');
+    requestScene(end);
+    if (render?.(start, end, mix, reducedMotion.matches)) canvas.style.visibility = 'visible';
     const index = mix < .52 ? start : end;
-    if (index !== fallbackIndex) {
+    if (index !== fallbackIndex && images[index].complete && images[index].naturalWidth) {
       fallbackIndex = index;
-      const url = new URL(sceneFiles[index], assetRoot).href;
-      fallback.style.backgroundImage = 'url("' + url + '")';
+      fallback.style.backgroundImage = 'url("' + images[index].src + '")';
     }
   }
 
@@ -233,6 +249,7 @@
     sampleMarker.setAttribute('aria-expanded', String(expanded));
     sampleToggle.setAttribute('aria-expanded', String(expanded));
     sampleToggle.textContent = expanded ? 'Volver a la parada' : 'Ver muestras';
+    requestFrame();
   }
 
   function selectSample(index) {
@@ -286,9 +303,16 @@
     if (!sampleMarker.hidden) placeMarker(sampleMarker, {x:coarsePointer.matches ? .58 : .73, y:.49});
   }
 
+  function requestFrame() {
+    if (frame || !dialog.open) return;
+    lastTime ??= performance.now();
+    frame = requestAnimationFrame(tick);
+  }
+
   function tick(time) {
+    frame = 0;
     if (!dialog.open) return;
-    const dt = Math.min(.12, (time - lastTime) / 1000);
+    const dt = clamp((time - lastTime) / 1000, 0, .12);
     lastTime = time;
     const forward = Number(keys.has('w') || keys.has('arrowup') || held === 'forward')
       - Number(keys.has('s') || keys.has('arrowdown') || held === 'back');
@@ -315,10 +339,14 @@
     if (!goalBob && Math.abs(camera.bob) < .0001) camera.bob = 0;
     drawScene();
     updateInterface();
-    frame = requestAnimationFrame(tick);
+    if (travel || held || keys.size || camera.bob) requestFrame();
+    else if (!frame) lastTime = undefined;
   }
 
   function goTo(index) {
+    const current = Math.floor(camera.position);
+    requestScene(index, 'high');
+    for (let scene = Math.min(current, index); scene < Math.max(current, index); scene++) requestScene(scene);
     if (reducedMotion.matches || !render) {
       Object.assign(camera, {position: index, yaw: 0, pitch: 0, side: 0, bob: 0});
       travel = null;
@@ -331,6 +359,7 @@
       yaw: camera.yaw, pitch: camera.pitch, side: camera.side,
       start: performance.now(), duration: Math.max(650, 1150 * Math.abs(index - camera.position)),
     };
+    requestFrame();
   }
 
   function moveOneStop(direction, wrap = false) {
@@ -362,14 +391,14 @@
       camera.pitch = clamp(camera.pitch + y * change * .65, -.21, .21);
     }
     updateZoomControls();
+    requestFrame();
   }
 
-  enter.addEventListener('pointerenter', loadImages, {once: true});
-  enter.addEventListener('focus', loadImages, {once: true});
   enter.addEventListener('click', () => {
-    loadImages();
     Object.assign(camera, {position: 0, yaw: 0, pitch: 0, side: 0, phase: 0, bob: 0, zoom: 1});
     activeStation = undefined;
+    fallbackIndex = undefined;
+    fallback.style.backgroundImage = cover.currentSrc ? 'url("' + cover.currentSrc + '")' : '';
     lastTravelWheel = -Infinity;
     dialog.showModal();
     if (!render) {
@@ -388,13 +417,14 @@
         : 'Arrastrá para mirar · Rueda para zoom · Mayús + rueda para avanzar o retroceder'
       : 'Elegí una parada para explorar las escenas del recorrido.';
     exit.focus();
-    lastTime = performance.now();
-    frame = requestAnimationFrame(tick);
+    requestFrame();
   });
 
   exit.addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
     cancelAnimationFrame(frame);
+    frame = 0;
+    lastTime = undefined;
     canvas.style.visibility = 'hidden';
     keys.clear();
     travel = null;
@@ -417,6 +447,7 @@
     travel = null;
     Object.assign(camera, {zoom: 1, yaw: 0, pitch: 0, side: 0});
     updateZoomControls();
+    requestFrame();
   });
   stopButtons.forEach((button, index) => button.addEventListener('click', () => goTo(index + 1)));
   document.querySelector('#station-link').addEventListener('click', () => dialog.close());
@@ -445,10 +476,14 @@
     if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(key)) {
       event.preventDefault();
       keys.add(key);
+      requestFrame();
     }
   });
   window.addEventListener('keyup', (event) => keys.delete(event.key.toLowerCase()));
   window.addEventListener('blur', () => { keys.clear(); held = null; });
+  window.addEventListener('resize', requestFrame, {passive: true});
+  reducedMotion.addEventListener('change', requestFrame);
+  canvas.addEventListener('webglcontextlost', () => { canvas.style.visibility = 'hidden'; });
 
   canvas.addEventListener('pointerdown', (event) => {
     if (event.button !== 0) return;
@@ -470,12 +505,14 @@
     }
     camera.yaw = clamp(camera.yaw + (pointer.x - moved.x) * .0023 / Math.sqrt(camera.zoom), -.38, .38);
     camera.pitch = clamp(camera.pitch + (pointer.y - moved.y) * .0015 / Math.sqrt(camera.zoom), -.21, .21);
+    requestFrame();
   });
   canvas.addEventListener('lostpointercapture', (event) => pointers.delete(event.pointerId));
   document.querySelectorAll('[data-move]').forEach((button) => {
     button.addEventListener('pointerdown', (event) => {
       held = button.dataset.move;
       button.setPointerCapture(event.pointerId);
+      requestFrame();
     });
     button.addEventListener('lostpointercapture', () => { held = null; });
   });

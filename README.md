@@ -13,7 +13,13 @@ Usá los íconos de [arrows.svg](assets/arrows.svg) para todas las flechas de la
 - Los botones de parada desplazan la cámara por el trayecto. El recorrido proyecta imágenes fotorrealistas en WebGL y aplica perspectiva, paralaje y movimiento de cámara. Con movimiento reducido, el cambio de parada es inmediato. Hay una vista por escenas para navegadores sin WebGL.
 - En la parada de Materiales podés examinar muestras de cuarzo, ultramar y antiespumantes, y abrir sus fichas en el catálogo.
 - El catálogo incluye 35 fichas del [sitio original](https://prsminerales.com.ar/lista-de-materiales/), con búsqueda, filtros y consulta por WhatsApp.
-- El formulario prepara un correo en la aplicación del visitante. El selector telefónico usa [International Telephone Input 29.5.0](https://github.com/jackocnr/intl-tel-input/tree/v29.5.0), alojado con el sitio, con Argentina (+54) como país inicial. El formulario y el catálogo muestran las banderas del paquete en una cuadrícula de 16 × 16 para pantallas de alta densidad.
+- El formulario prepara un correo en la aplicación del visitante. El selector telefónico usa [International Telephone Input 29.5.0](https://github.com/jackocnr/intl-tel-input/tree/v29.5.0), alojado con el sitio, con Argentina (+54) como país inicial. El selector se carga al acercarse al formulario o al enfocarlo. El catálogo tiene una imagen pequeña con las banderas de sus nueve países, tomada del mismo paquete.
+
+## Rendimiento
+
+La portada prioriza la imagen visible y usa un recorte vertical en teléfonos. Las fotos se sirven en AVIF con respaldo en los formatos originales. Los fondos inferiores se activan al acercarse a la pantalla y las muestras usan la carga diferida del navegador.
+
+El recorrido empieza por la escena de acceso y prepara la siguiente parada. El dibujo de WebGL se activa con el movimiento, la carga de una escena o el cambio de tamaño de la pantalla.
 
 ## Dirección visual
 
@@ -46,7 +52,7 @@ Las tres escenas usan este prompt con la descripción específica de cada parada
 > Use case: photorealistic-natural. Wide horizontal 16:9 premium industrial editorial photograph for PRS Minerales, visually connecting raw minerals to powder formulation. One coherent camera shot looking slightly downward at a dark graphite laboratory bench. In the foreground center-left, a real jagged smoky translucent quartz specimen on dark slate; beside it toward the center, shallow transparent round glass dishes hold a small mound of finely ground natural off-white mineral powder and a rich ultramarine-blue powdered pigment, their tiny particle texture visible. On the upper right a cropped dark navy nitrile gloved hand uses a clean small stainless steel sampling spatula above one dish. One modest soft-focused clear lab measuring beaker at the far right back for context. Natural scale and proportions. Art direction: palette of charcoal, ice-blue, navy and restrained cyan reflections, hard-grazing cool edge light and large soft key light, moody deep shadows, convincing glass refraction, fine tangible textures, dark quiet negative space toward the corners, photoreal high-end editorial laboratory photography. No dramatic colored liquid, no smoke, no mixing reaction, no flames, no prescription label, no typography, no graphics, no logos, no product packaging, no split panels. Calm serious industrial materials and chemistry, premium and credible rather than a science stock photograph.
 ## Imágenes del catálogo
 
-Las muestras de [assets/materiales](assets/materiales) se generaron individualmente con ImageGen integrado y se exportaron desde los originales a WebP de 224 × 224 y 448 × 448 con transparencia. El navegador selecciona la resolución según el tamaño en pantalla y la densidad de píxeles. Los minerales naturales se ilustran con cristales o fragmentos de roca. Los productos procesados se ilustran con muestras de laboratorio. Cada ficha conserva sus especificaciones como fuente para comparar productos.
+Las muestras de [assets/materiales](assets/materiales) se generaron individualmente con ImageGen integrado y se exportaron desde los originales a WebP con transparencia en cuatro tamaños, de 128 a 448 px. El navegador selecciona la resolución según el tamaño en pantalla y la densidad de píxeles. Los minerales naturales se ilustran con cristales o fragmentos de roca. Los productos procesados se ilustran con muestras de laboratorio. Cada ficha conserva sus especificaciones como fuente para comparar productos.
 
 Prompt base para las imágenes de mineral y de muestras procesadas:
 

@@ -3,7 +3,9 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   const hero = document.querySelector('.hero');
+  const cover = hero?.querySelector('.hero-image img');
   const expedition = document.querySelector('#expedition');
+  const deferredPhotos = document.querySelectorAll('[data-defer-photo]');
   const scenes = [hero, expedition].filter(Boolean).map((host) => ({
     host,
     canvas: null,
@@ -52,7 +54,7 @@
   }) : null;
 
   function addDust(scene) {
-    if (scene.canvas || reducedMotion.matches) return;
+    if (scene.canvas || reducedMotion.matches || (scene.host === hero && cover && !cover.complete)) return;
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('2d');
     if (!context) return;
@@ -76,7 +78,7 @@
 
   function sceneIsActive(scene) {
     return scene.canvas && scene.visible && scene.width && scene.height &&
-      (scene.host !== expedition || expedition.open);
+      (expedition?.open ? scene.host === expedition : scene.host === hero);
   }
 
   function syncDust() {
@@ -163,6 +165,15 @@
   }
 
   if ('IntersectionObserver' in window) {
+    const photoObserver = new IntersectionObserver((entries) => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        target.removeAttribute('data-defer-photo');
+        photoObserver.unobserve(target);
+      }
+    }, {rootMargin: '360px 0px'});
+    deferredPhotos.forEach((photo) => photoObserver.observe(photo));
+
     const ambientObserver = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         entry.target.classList.toggle('fx-in-view', entry.isIntersecting);
@@ -191,7 +202,7 @@
       if (element.classList.contains('card')) element.style.setProperty('--fx-delay', (index % 3) * 55 + 'ms');
       revealObserver.observe(element);
     });
-  }
+  } else deferredPhotos.forEach((photo) => photo.removeAttribute('data-defer-photo'));
 
   document.addEventListener('pointermove', (event) => {
     if (event.pointerType !== 'mouse' || !finePointer.matches || reducedMotion.matches) return;
@@ -200,6 +211,11 @@
     pointerPosition = {element, x: event.clientX, y: event.clientY};
     if (!pointerFrame) pointerFrame = requestAnimationFrame(updatePointer);
   }, {passive: true});
+  cover?.addEventListener('load', () => {
+    const scene = scenes.find(({host}) => host === hero);
+    if (scene.visible) addDust(scene);
+    syncDust();
+  }, {once: true});
   hero?.addEventListener('pointerleave', () => {
     if (pointerPosition?.element === hero) pointerPosition = null;
     hero.style.removeProperty('--fx-pan-x');

@@ -59,6 +59,8 @@
 .motion-enabled:not(.motion-paused) .hero.fx-in-view .hud-frame::before{
   animation:edge-scan 8s ease-in-out infinite;
 }
+body:has(#expedition[open]) .hero.fx-in-view::before,
+body:has(#expedition[open]) .hero.fx-in-view .hud-frame::before{animation-play-state:paused}
 @keyframes edge-scan{
   0%,23%{opacity:0;transform:translateX(-105%)}
   37%,63%{opacity:1}

@@ -6,17 +6,17 @@
 <meta name="description" content="PRS Minerales comercializa y distribuye cargas minerales, pigmentos y aditivos nacionales e importados para la industria.">
 <title>PRS Minerales — Expedición mineral</title>
 <link rel="icon" href="assets/prs-isotipo.png" type="image/png">
-<link rel="stylesheet" href="assets/intl-tel-input/css/intlTelInput.min.css">
+<link rel="preload" href="assets/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/lenis/lenis.css">
-<link rel="stylesheet" href="assets/site.css?v=muestras-nitidas">
-<link rel="stylesheet" href="assets/motion.css?v=muestras-nitidas">
+<link rel="stylesheet" href="assets/site.css?v=carga-optimizada">
+<link rel="stylesheet" href="assets/motion.css?v=carga-optimizada">
+<noscript><style>[data-defer-photo] img{display:block}</style></noscript>
 <script src="assets/navigation.js?v=menu-inferior" defer></script>
 <script src="assets/lenis/lenis.min.js" defer></script>
 <script src="assets/scroll.js" defer></script>
-<script src="assets/motion.js?v=muestras-nitidas" defer></script>
-<script src="assets/intl-tel-input/js/intlTelInputWithUtils.min.js" defer></script>
-<script type="module" src="assets/site.js?v=contacto-internacional"></script>
-<script src="assets/world.js?v=muestras-nitidas" defer></script>
+<script src="assets/motion.js?v=carga-optimizada" defer></script>
+<script type="module" src="assets/site.js?v=carga-optimizada"></script>
+<script src="assets/world.js?v=carga-optimizada" defer></script>
 </head>
 <body id="arriba">
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -35,7 +35,13 @@
 </header>
 <main id="contenido">
   <section class="hero" id="inicio" aria-labelledby="titulo">
-    <div class="hero-image"></div><div class="hero-shade"></div>
+    <picture class="hero-image" aria-hidden="true">
+      <source media="(max-width: 760px) and (max-aspect-ratio: 4/5)" type="image/avif" srcset="assets/caverna-movil.avif">
+      <source media="(max-width: 760px) and (max-aspect-ratio: 4/5)" type="image/webp" srcset="assets/caverna-movil.webp">
+      <source type="image/avif" srcset="assets/caverna-cian.avif">
+      <img src="assets/caverna-cian.jpg" alt="" width="1672" height="941" fetchpriority="high">
+    </picture>
+    <div class="hero-shade"></div>
     <div class="hud-frame" aria-hidden="true"></div>
     <div class="hero-inner">
       <h1 id="titulo">Cargas minerales,<br> <em>pigmentos y<br> aditivos</em></h1>
@@ -65,9 +71,16 @@
       <p>Cuarzo y talco como cargas minerales, óxidos de hierro como pigmentos y antiespumantes como aditivos. Encontrá opciones para tu proceso y consultá sus especificaciones.</p>
       <a class="primary" href="lista-de-materiales/">Explorar 35 materiales <svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/arrows.svg?v=chevrons#chevron-right"></use></svg></a>
     </div>
-    <img class="material-story-photo" src="assets/formulacion-industrial.jpg" alt="Cuarzo en bruto junto a muestras de mineral molido y pigmento azul sobre una mesa de laboratorio" width="1672" height="941" loading="lazy" decoding="async">
+    <picture class="material-story-photo" data-defer-photo>
+      <source type="image/avif" srcset="assets/formulacion-industrial.avif">
+      <img src="assets/formulacion-industrial.jpg" alt="Cuarzo en bruto junto a muestras de mineral molido y pigmento azul sobre una mesa de laboratorio" width="1672" height="941" loading="lazy" decoding="async" fetchpriority="low">
+    </picture>
   </section>
   <section class="contact section" id="contacto" aria-labelledby="contact-title">
+    <picture class="contact-photo" data-defer-photo aria-hidden="true">
+      <source type="image/avif" srcset="assets/contacto-cuarzo.avif">
+      <img src="assets/contacto-cuarzo.jpg" alt="" width="1672" height="941" loading="lazy" decoding="async" fetchpriority="low">
+    </picture>
     <div class="contact-details">
       <p class="coordinate"><span></span> CONTACTO</p>
       <h2 id="contact-title">Hablemos de tu<br> <em>próximo material.</em></h2>
