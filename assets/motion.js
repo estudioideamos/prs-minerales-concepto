@@ -143,15 +143,11 @@
     if (!bounds.width || !bounds.height) return;
     const relativeX = Math.min(1, Math.max(0, (x - bounds.left) / bounds.width));
     const relativeY = Math.min(1, Math.max(0, (y - bounds.top) / bounds.height));
-    const centerX = relativeX - .5;
-    const centerY = relativeY - .5;
     element.style.setProperty('--fx-x', (relativeX * 100).toFixed(1) + '%');
     element.style.setProperty('--fx-y', (relativeY * 100).toFixed(1) + '%');
-    element.style.setProperty('--fx-tilt-x', (-centerY * 13).toFixed(2) + 'deg');
-    element.style.setProperty('--fx-tilt-y', (centerX * 15).toFixed(2) + 'deg');
     if (element === hero) {
-      hero.style.setProperty('--fx-pan-x', (-centerX * 28).toFixed(1) + 'px');
-      hero.style.setProperty('--fx-pan-y', (-centerY * 15).toFixed(1) + 'px');
+      hero.style.setProperty('--fx-pan-x', ((.5 - relativeX) * 28).toFixed(1) + 'px');
+      hero.style.setProperty('--fx-pan-y', ((.5 - relativeY) * 15).toFixed(1) + 'px');
     }
   }
 

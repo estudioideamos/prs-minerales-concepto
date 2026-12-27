@@ -245,6 +245,17 @@ h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:var(--display);font-weight:800}h1{f
   font:500 13px/1.45 var(--body);
   color:#e0edf8;
 }
+/* Keep the flag sprite within browser texture limits on dense screens. */
+@supports(background-position:calc(mod(0,16) * 1px) calc(round(down,0,1) * 1px)){
+  .iti__flag:not(.iti__globe){
+    --flag-index:calc(-1 * var(--iti-flag-offset,-244));
+    background-image:image-set(url(intl-tel-input/img/flags-grid.png) 1x,url(intl-tel-input/img/flags-grid@2x.png) 2x);
+    background-size:calc(16 * var(--iti-flag-width)) calc(16 * var(--iti-flag-height));
+    background-position:
+      calc(-1 * mod(var(--flag-index),16) * var(--iti-flag-width))
+      calc(-1 * round(down,calc(var(--flag-index) / 16),1) * var(--iti-flag-height));
+  }
+}
 .contact-phone .iti__selected-country{
   border-inline-end:1px solid #7b9ab656;
   border-start-start-radius:var(--control-radius);
@@ -337,13 +348,10 @@ h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:var(--display);font-weight:800}h1{f
   max-height:95px;
   object-fit:contain;
   filter:drop-shadow(0 5px 7px #030916a6);
-  transition:transform .24s ease;
 }
-@media(hover:hover){.card:hover .card-sample img{transform:scale(1.065) translateY(-2px)}}
 @media(max-width:920px) and (min-width:761px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.card-sample{width:80px}}
 @media(max-width:540px){.cards{grid-template-columns:1fr}.card-sample{width:clamp(74px,23vw,94px)}}
-@media(prefers-reduced-motion:reduce){.card-sample img{transition:none}}
 
 /* Shared actions and the segmented controls in the expedition. */
 :root{

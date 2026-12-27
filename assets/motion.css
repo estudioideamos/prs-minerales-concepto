@@ -112,10 +112,6 @@
 .card-content,.card-footer{position:relative}
 @media(hover:hover) and (pointer:fine){
   .card:hover::before,.catalog-help-panel:hover::after{opacity:.88}
-  .motion-enabled .card:hover .card-sample img{
-    transform:perspective(230px) translateY(-3px) rotateX(var(--fx-tilt-x,0deg)) rotateY(var(--fx-tilt-y,0deg)) scale(1.075);
-    filter:drop-shadow(0 7px 10px #020916b9) drop-shadow(0 0 8px #7ebdff31);
-  }
 }
 .card:focus-within::before{opacity:.72}
 .card:focus-within{border-color:#77cfff88}

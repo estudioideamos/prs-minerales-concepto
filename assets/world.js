@@ -71,7 +71,11 @@
       }
     `;
     const fragmentSource = `
+      #ifdef GL_FRAGMENT_PRECISION_HIGH
+      precision highp float;
+      #else
       precision mediump float;
+      #endif
       varying vec2 vPosition;
       uniform sampler2D uFrom;
       uniform sampler2D uTo;
@@ -160,14 +164,22 @@
       return state;
     });
 
+    let previousView;
     return (start, end, mix, reduced) => {
       if (gl.isContextLost()) return false;
       const first = textures[start], second = textures[end];
       if (!first.ready || (mix > .37 && !second.ready)) return false;
       const target = second.ready ? second : first;
-      const ratio = Math.min(devicePixelRatio, 1.5, 1700 / Math.max(1, canvas.clientWidth));
-      const width = Math.max(1, Math.round(canvas.clientWidth * ratio));
-      const height = Math.max(1, Math.round(canvas.clientHeight * ratio));
+      const cssWidth = Math.max(1, canvas.clientWidth);
+      const cssHeight = Math.max(1, canvas.clientHeight);
+      // Increase detail on dense displays within a practical GPU pixel budget.
+      const ratio = Math.min(devicePixelRatio, Math.max(1, Math.sqrt(4_800_000 / (cssWidth * cssHeight))));
+      const width = Math.max(1, Math.round(cssWidth * ratio));
+      const height = Math.max(1, Math.round(cssHeight * ratio));
+      const bob = reduced ? 0 : camera.bob;
+      const view = [start, end, mix, width, height, reduced, camera.yaw, camera.pitch, camera.side, bob, camera.zoom];
+      if (canvas.style.visibility === 'visible' && previousView && view.every((value, index) => value === previousView[index])) return true;
+      previousView = view;
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width;
         canvas.height = height;
@@ -178,7 +190,7 @@
       gl.activeTexture(gl.TEXTURE1);
       gl.bindTexture(gl.TEXTURE_2D, target.texture);
       gl.uniform2f(aspect, first.aspect, target.aspect);
-      gl.uniform4f(pose, camera.yaw, camera.pitch, camera.side, reduced ? 0 : camera.bob);
+      gl.uniform4f(pose, camera.yaw, camera.pitch, camera.side, bob);
       gl.uniform4f(motion, reduced ? 0 : mix * .57, reduced ? 0 : (mix - 1) * .23, mix, width / height);
       gl.uniform1f(zoom, camera.zoom);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -225,7 +237,10 @@
 
   function selectSample(index) {
     const sample = samples[index];
-    sampleImage.src = new URL('materiales/' + sample.id + '.webp', assetRoot).href;
+    const thumbnail = new URL('materiales/' + sample.id + '.webp', assetRoot);
+    const highResolution = new URL('materiales/' + sample.id + '@2x.webp', assetRoot);
+    sampleImage.srcset = thumbnail.href + ' 224w, ' + highResolution.href + ' 448w';
+    sampleImage.src = thumbnail.href;
     sampleName.textContent = sample.name;
     sampleSpec.textContent = sample.spec;
     sampleLink.href = 'lista-de-materiales/#' + sample.id;
@@ -297,6 +312,7 @@
     if (travel || forward) camera.phase += dt * 9;
     const goalBob = travel || forward ? Math.sin(camera.phase) * .013 : 0;
     camera.bob += (goalBob - camera.bob) * Math.min(1, dt * 12);
+    if (!goalBob && Math.abs(camera.bob) < .0001) camera.bob = 0;
     drawScene();
     updateInterface();
     frame = requestAnimationFrame(tick);
@@ -379,6 +395,7 @@
   exit.addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
     cancelAnimationFrame(frame);
+    canvas.style.visibility = 'hidden';
     keys.clear();
     travel = null;
     held = null;
