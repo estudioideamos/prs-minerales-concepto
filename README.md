@@ -27,6 +27,8 @@ Las imágenes del recorrido se generaron con ImageGen integrado. Los paneles y l
 
 El botón principal del CTA del catálogo adapta en CSS el efecto de [Border Beam Button](https://www.cult-ui.com/docs/components/border-beam-button) de Cult UI. Un reflejo recorre el borde al pasar el cursor o enfocar el botón con el teclado.
 
+En pantallas chicas, las paradas del recorrido se agrupan en un control táctil con la etapa activa destacada. El patrón visual toma como referencia [Halo Segmented](https://www.cult-ui.com/docs/components/halo-segmented) de Cult UI.
+
 [Portada cian](assets/caverna-cian.jpg), a partir de la portada anterior. Prompt utilizado:
 
 > Use case: lighting-weather. Edit this exact existing image. Keep its composition, frame proportions, point of view, walkable center-right trail, geological textures, every crystal shape and scale, dark wide open left area, shadow exposure and the high-detail photorealistic style. Change only the color grading of the scene: replace green mineral accents and green reflections on the crystals with natural icy blue and vivid restrained cyan, shift the opening and volumetric light to a neutral silver-blue. Use graphite, slate and midnight blue in shadows. Preserve silvery quartz, realistic refraction and naturally cool geological lighting. No text, no watermark, no brand or graphic elements.

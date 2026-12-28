@@ -35,6 +35,7 @@
   const zoomIn = document.querySelector('#zoom-in');
   const zoomOut = document.querySelector('#zoom-out');
   const zoomReset = document.querySelector('#zoom-reset');
+  const touchControls = dialog.querySelector('.touch-controls');
   const stopButtons = [...document.querySelectorAll('[data-stop]')];
   const progress = document.querySelector('#world-progress');
   const distance = document.querySelector('#world-distance');
@@ -239,7 +240,7 @@
     const viewY = Math.tan(camera.pitch) * 1.4;
     const screenX = 50 + 50 * (point.x * 2 - 1 - viewX) / spanX;
     const screenY = 50 - 50 * (1 - point.y * 2 - viewY) / spanY;
-    element.style.left = clamp(screenX, 13, 87) + '%';
+    element.style.left = 'clamp(var(--marker-gutter, 13%), ' + screenX + '%, calc(100% - var(--marker-gutter, 13%)))';
     element.style.top = clamp(screenY, 31, coarsePointer.matches ? 60 : 79) + '%';
   }
 
@@ -410,10 +411,11 @@
       }
     }
     zoomControls.hidden = !render;
+    touchControls.hidden = !render;
     updateZoomControls();
     hint.textContent = render
       ? coarsePointer.matches
-        ? 'Arrastrá para mirar · Pellizcá para hacer zoom · Tocá una parada para avanzar'
+        ? 'Arrastrá para mirar · Pellizcá para acercar'
         : 'Arrastrá para mirar · Rueda para zoom · Mayús + rueda para avanzar o retroceder'
       : 'Elegí una parada para explorar las escenas del recorrido.';
     exit.focus();

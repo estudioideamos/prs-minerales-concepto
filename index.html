@@ -2,13 +2,13 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="PRS Minerales comercializa y distribuye cargas minerales, pigmentos y aditivos nacionales e importados para la industria.">
 <title>PRS Minerales — Expedición mineral</title>
 <link rel="icon" href="assets/prs-isotipo.png" type="image/png">
 <link rel="preload" href="assets/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/lenis/lenis.css">
-<link rel="stylesheet" href="assets/site.css?v=carga-optimizada">
+<link rel="stylesheet" href="assets/site.css?v=experiencia-movil">
 <link rel="stylesheet" href="assets/motion.css?v=carga-optimizada">
 <noscript><style>[data-defer-photo] img{display:block}</style></noscript>
 <script src="assets/navigation.js?v=menu-inferior" defer></script>
@@ -16,7 +16,7 @@
 <script src="assets/scroll.js" defer></script>
 <script src="assets/motion.js?v=carga-optimizada" defer></script>
 <script type="module" src="assets/site.js?v=carga-optimizada"></script>
-<script src="assets/world.js?v=carga-optimizada" defer></script>
+<script src="assets/world.js?v=experiencia-movil" defer></script>
 </head>
 <body id="arriba">
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -149,45 +149,47 @@
   <button type="button" id="station-marker" class="station-marker" hidden><span><svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/arrows.svg?v=chevrons#chevron-up"></use></svg></span><b></b></button>
   <button type="button" id="sample-marker" class="station-marker world-sample-marker" aria-expanded="false" aria-controls="world-samples" hidden><span><img src="assets/prs-isotipo.png" alt="" width="21" height="14"></span><b>Examinar muestras</b></button>
   <div id="reticle" class="reticle" aria-hidden="true">+</div>
-  <div class="station-panel" id="station-panel" hidden>
-    <p id="station-count" class="coordinate"></p>
-    <h3 id="station-title"></h3>
-    <p id="station-copy"></p>
-    <div class="station-actions">
-      <a class="secondary" id="station-link">Abrir sección <svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/arrows.svg?v=chevrons#chevron-right"></use></svg></a>
-      <button class="secondary" type="button" id="sample-toggle" aria-expanded="false" aria-controls="world-samples" hidden>Ver muestras</button>
-    </div>
-    <div id="world-samples" class="world-samples" hidden>
-      <div class="sample-picker" role="group" aria-label="Elegí una muestra">
-        <button class="world-button" type="button" data-sample="0" aria-pressed="true">Cuarzo</button>
-        <button class="world-button" type="button" data-sample="1" aria-pressed="false">Ultramar</button>
-        <button class="world-button" type="button" data-sample="2" aria-pressed="false">Antiespumantes</button>
+  <div class="world-dock">
+    <div class="station-panel" id="station-panel" hidden>
+      <p id="station-count" class="coordinate"></p>
+      <h3 id="station-title"></h3>
+      <p id="station-copy"></p>
+      <div class="station-actions">
+        <a class="secondary" id="station-link">Abrir sección <svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/arrows.svg?v=chevrons#chevron-right"></use></svg></a>
+        <button class="secondary" type="button" id="sample-toggle" aria-expanded="false" aria-controls="world-samples" hidden>Ver muestras</button>
       </div>
-      <div class="world-sample-detail" aria-live="polite">
-        <img id="world-sample-image" src="assets/materiales/cuarzo-molido.webp" srcset="assets/materiales/cuarzo-molido.webp 224w, assets/materiales/cuarzo-molido@2x.webp 448w" sizes="auto, 74px" alt="" width="84" height="84" loading="lazy" decoding="async">
-        <div>
-          <strong id="world-sample-name">Cuarzo molido</strong>
-          <p id="world-sample-spec">Distintos cortes de granulometría. Origen: Argentina.</p>
-          <a id="world-sample-link" href="lista-de-materiales/#cuarzo-molido">Ver ficha en el catálogo <svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/arrows.svg?v=chevrons#chevron-right"></use></svg></a>
+      <div id="world-samples" class="world-samples" hidden>
+        <div class="sample-picker" role="group" aria-label="Elegí una muestra">
+          <button class="world-button" type="button" data-sample="0" aria-pressed="true">Cuarzo</button>
+          <button class="world-button" type="button" data-sample="1" aria-pressed="false">Ultramar</button>
+          <button class="world-button" type="button" data-sample="2" aria-pressed="false">Antiespumantes</button>
+        </div>
+        <div class="world-sample-detail" aria-live="polite">
+          <img id="world-sample-image" src="assets/materiales/cuarzo-molido.webp" srcset="assets/materiales/cuarzo-molido.webp 224w, assets/materiales/cuarzo-molido@2x.webp 448w" sizes="auto, 74px" alt="" width="84" height="84" loading="lazy" decoding="async">
+          <div>
+            <strong id="world-sample-name">Cuarzo molido</strong>
+            <p id="world-sample-spec">Distintos cortes de granulometría. Origen: Argentina.</p>
+            <a id="world-sample-link" href="lista-de-materiales/#cuarzo-molido">Ver ficha en el catálogo <svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/arrows.svg?v=chevrons#chevron-right"></use></svg></a>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-  <div class="world-actions">
-    <p id="world-hint" role="status"></p>
-    <div class="world-nav">
-      <button type="button" class="world-button primary" id="advance">Siguiente parada <svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/arrows.svg?v=chevrons#chevron-right"></use></svg></button>
-      <div class="world-stations" aria-label="Paradas">
-        <button type="button" class="world-button" data-stop="0" aria-label="Parada 1, Empresa"><span class="world-step-number" aria-hidden="true">01</span><span class="world-step-label">Empresa</span></button>
-        <button type="button" class="world-button" data-stop="1" aria-label="Parada 2, Materiales"><span class="world-step-number" aria-hidden="true">02</span><span class="world-step-label">Materiales</span></button>
-        <button type="button" class="world-button" data-stop="2" aria-label="Parada 3, Contacto"><span class="world-step-number" aria-hidden="true">03</span><span class="world-step-label">Contacto</span></button>
+    <div class="world-actions">
+      <p id="world-hint" role="status"></p>
+      <div class="world-nav">
+        <button type="button" class="world-button primary" id="advance">Siguiente parada <svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/arrows.svg?v=chevrons#chevron-right"></use></svg></button>
+        <div class="world-stations" role="group" aria-label="Paradas">
+          <button type="button" class="world-button" data-stop="0" aria-label="Parada 1, Empresa"><span class="world-step-number" aria-hidden="true">01</span><span class="world-step-label">Empresa</span></button>
+          <button type="button" class="world-button" data-stop="1" aria-label="Parada 2, Materiales"><span class="world-step-number" aria-hidden="true">02</span><span class="world-step-label">Materiales</span></button>
+          <button type="button" class="world-button" data-stop="2" aria-label="Parada 3, Contacto"><span class="world-step-number" aria-hidden="true">03</span><span class="world-step-label">Contacto</span></button>
+        </div>
       </div>
-    </div>
-    <div class="touch-controls" aria-label="Mover la cámara">
-      <button class="world-button" type="button" data-move="left" aria-label="Girar a la izquierda"><svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/arrows.svg#arrow-left"></use></svg></button>
-      <button class="world-button" type="button" data-move="forward" aria-label="Avanzar"><svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/arrows.svg#arrow-up"></use></svg></button>
-      <button class="world-button" type="button" data-move="back" aria-label="Retroceder"><svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/arrows.svg#arrow-down"></use></svg></button>
-      <button class="world-button" type="button" data-move="right" aria-label="Girar a la derecha"><svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/arrows.svg#arrow-right"></use></svg></button>
+      <div class="touch-controls" role="group" aria-label="Mover la cámara">
+        <button class="world-button" type="button" data-move="left" aria-label="Girar a la izquierda"><svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/arrows.svg#arrow-left"></use></svg></button>
+        <button class="world-button" type="button" data-move="forward" aria-label="Avanzar"><svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/arrows.svg#arrow-up"></use></svg></button>
+        <button class="world-button" type="button" data-move="back" aria-label="Retroceder"><svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/arrows.svg#arrow-down"></use></svg></button>
+        <button class="world-button" type="button" data-move="right" aria-label="Girar a la derecha"><svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/arrows.svg#arrow-right"></use></svg></button>
+      </div>
     </div>
   </div>
 </dialog>
