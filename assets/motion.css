@@ -181,21 +181,27 @@ body:has(#expedition[open]) .hero.fx-in-view .hud-frame::before{animation-play-s
 }
 .wa:hover,.wa:focus-visible{box-shadow:0 5px 25px #25d3668a}
 
-.station-marker span{position:relative}
+.motion-enabled #expedition[open]{animation:expedition-enter .36s ease-out both}
+.motion-enabled #expedition #world{opacity:0;transition:opacity .32s ease-out}
+.motion-enabled #expedition.scene-ready #world{opacity:1}
+.motion-enabled #expedition[open] :is(.world-top,.world-actions){animation:expedition-controls .42s cubic-bezier(.2,.8,.28,1) both}
+.motion-enabled #expedition[open] .station-panel:not([hidden]){animation:expedition-controls .25s ease-out both}
+@keyframes expedition-enter{from{opacity:.18}to{opacity:1}}
+@keyframes expedition-controls{from{opacity:.25;translate:0 6px}to{opacity:1;translate:0 0}}
 .motion-enabled #expedition.fx-in-view .station-marker span::after{
   content:"";
   position:absolute;
   inset:-1px;
-  border:1px solid #a1eaff;
+  border:1px solid #b8efff;
   border-radius:inherit;
   pointer-events:none;
 }
 .motion-enabled:not(.motion-paused) #expedition.fx-in-view .station-marker span::after{
-  animation:station-signal 3.2s ease-out infinite;
+  animation:station-signal 3.6s ease-out infinite;
 }
 @keyframes station-signal{
-  0%{transform:scale(1);opacity:.5}
-  55%,100%{transform:scale(1.55);opacity:0}
+  0%{transform:scale(1);opacity:.62}
+  58%,100%{transform:scale(1.56);opacity:0}
 }
 @media(max-width:610px){
   .motion-enabled .nav-toggle[aria-expanded="true"] + .site-nav{

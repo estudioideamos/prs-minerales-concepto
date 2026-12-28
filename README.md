@@ -8,9 +8,9 @@ Sitio estático en HTML, CSS y JavaScript. Servir la raíz del repositorio o abr
 
 Usá los íconos de [arrows.svg](assets/arrows.svg) para todas las flechas de la interfaz.
 
-- En escritorio, arrastrá para mirar y usá la rueda para acercar o alejar. Mayús + rueda desplaza la cámara a la parada siguiente o anterior. Podés hacer clic en una parada en la escena, usar W y S para caminar o A y D para desplazarte lateralmente. En móvil, arrastrá, pellizcá para hacer zoom o usá los controles táctiles.
+- En escritorio, arrastrá para mirar y usá la rueda para acercar o alejar. Mayús + rueda desplaza la cámara a la parada siguiente o anterior. Podés hacer clic en una parada en la escena, usar W y S para caminar o A y D para desplazarte lateralmente. En móvil, arrastrá para mirar, pellizcá para acercar y tocá Cámara para mostrar los controles táctiles. Tocá el título de una parada para desplegar su ficha.
 - Fuera del recorrido, [Lenis 1.3.32](https://github.com/darkroomengineering/lenis) suaviza la rueda. La barra se compacta al pie al desplazarse y vuelve arriba al llegar al inicio. Con movimiento reducido, el desplazamiento es nativo.
-- Los botones de parada desplazan la cámara por el trayecto. El recorrido proyecta imágenes fotorrealistas en WebGL y aplica perspectiva, paralaje y movimiento de cámara. Con movimiento reducido, el cambio de parada es inmediato. Hay una vista por escenas para navegadores sin WebGL.
+- Los botones de parada desplazan la cámara por el trayecto. El recorrido proyecta imágenes fotorrealistas en WebGL y aplica paralaje a las paredes, el piso y el techo. El polvo acompaña el giro y el avance. Con movimiento reducido, la cámara cambia de etapa en cuanto la escena está disponible. Hay una vista por escenas para navegadores sin WebGL.
 - En la parada de Materiales podés examinar muestras de cuarzo, ultramar y antiespumantes, y abrir sus fichas en el catálogo.
 - El catálogo incluye 35 fichas del [sitio original](https://prsminerales.com.ar/lista-de-materiales/), con búsqueda, filtros y consulta por WhatsApp.
 - El formulario prepara un correo en la aplicación del visitante. El selector telefónico usa [International Telephone Input 29.5.0](https://github.com/jackocnr/intl-tel-input/tree/v29.5.0), alojado con el sitio, con Argentina (+54) como país inicial. El selector se carga al acercarse al formulario o al enfocarlo. El catálogo tiene una imagen pequeña con las banderas de sus nueve países, tomada del mismo paquete.
@@ -27,7 +27,7 @@ Las imágenes del recorrido se generaron con ImageGen integrado. Los paneles y l
 
 El botón principal del CTA del catálogo adapta en CSS el efecto de [Border Beam Button](https://www.cult-ui.com/docs/components/border-beam-button) de Cult UI. Un reflejo recorre el borde al pasar el cursor o enfocar el botón con el teclado.
 
-En pantallas chicas, las paradas del recorrido se agrupan en un control táctil con la etapa activa destacada. El patrón visual toma como referencia [Halo Segmented](https://www.cult-ui.com/docs/components/halo-segmented) de Cult UI.
+En pantallas chicas, las paradas del recorrido se agrupan en una barra táctil que destaca la etapa activa. Los controles de cámara y las fichas se despliegan a pedido. La selección y la barra de avance toman como referencia [Halo Segmented](https://www.cult-ui.com/docs/components/halo-segmented) y [Halo Progress](https://www.cult-ui.com/docs/components/halo-progress) de Cult UI.
 
 [Portada cian](assets/caverna-cian.jpg), a partir de la portada anterior. Prompt utilizado:
 

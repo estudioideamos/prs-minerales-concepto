@@ -22,6 +22,9 @@
   let scrollFrame = 0;
   let pointerFrame = 0;
   let pointerPosition;
+  let caveView = {yaw: 0, pitch: 0, position: 0, zoom: 1};
+
+  expedition?.addEventListener('expeditionview', (event) => { caveView = event.detail; });
 
   function makeLightSprite() {
     const sprite = document.createElement('canvas');
@@ -104,10 +107,12 @@
         for (let index = 0; index < count; index++) {
           const particle = particles[index];
           const phase = particle.phase + seconds * (.24 + particle.depth * .28);
-          const x = particle.x * width + Math.sin(phase) * (5 + 19 * particle.depth);
-          const travel = (particle.y + 1 - (seconds * (.004 + particle.depth * .012)) % 1) % 1;
+          const shiftX = inHero ? 0 : -caveView.yaw * (.17 + particle.depth * .48);
+          const shiftY = inHero ? 0 : caveView.pitch * (.18 + particle.depth * .58) - caveView.position * .022 * particle.depth;
+          const x = ((particle.x + 1 + shiftX) % 1) * width + Math.sin(phase) * (5 + 19 * particle.depth);
+          const travel = (particle.y + 2 + shiftY - (seconds * (.004 + particle.depth * .012)) % 1) % 1;
           const y = travel * height;
-          const size = 4 + particle.depth * (inHero ? 13 : 10);
+          const size = (4 + particle.depth * (inHero ? 13 : 10)) * (inHero ? 1 : 1 + (caveView.zoom - 1) * .19 * particle.depth);
           const pulse = .64 + .34 * Math.sin(phase * 2);
           context.globalAlpha = (inHero ? .27 + particle.depth * .56 : .16 + particle.depth * .42) * pulse;
           context.drawImage(lightSprite, x - size / 2, y - size / 2, size, size);
